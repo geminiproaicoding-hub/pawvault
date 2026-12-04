@@ -147,7 +147,7 @@
   </main>
 
   <script>
-    window.PAWVAULT_TAG_API_BASE = window.PAWVAULT_TAG_API_BASE || "";
+    window.PAWVAULT_TAG_API_BASE = "https://pawvault-relay.geminiproaicoding.workers.dev/tag";
     window.PAWVAULT_RELAY_ENDPOINT = "https://pawvault-relay.geminiproaicoding.workers.dev";
 
     const TAG_REGEX = /^[A-Za-z0-9_-]{3,32}$/;
@@ -174,10 +174,13 @@
       }
 
       if (window.PAWVAULT_TAG_API_BASE) {
-        const base = window.PAWVAULT_TAG_API_BASE.replace(/\/+$/, "");
-        const res = await fetch(`${base}/${encodeURIComponent(tagCode)}`, { cache: "no-store" });
-        if (!res.ok) return { found: false, reason: "Tag not found on service." };
-        return { found: true, data: await res.json() };
+        try {
+          const base = window.PAWVAULT_TAG_API_BASE.replace(/\/+$/, "");
+          const res = await fetch(`${base}/${encodeURIComponent(tagCode)}`, { cache: "no-store" });
+          if (res.ok) {
+            return { found: true, data: await res.json() };
+          }
+        } catch (_) {}
       }
 
       const localUrl = `./data/tags/${encodeURIComponent(tagCode)}.json`;
