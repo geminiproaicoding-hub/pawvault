@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawVault • Redirecting...</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var match = path.match(/\/p\/([A-Za-z0-9_-]+)/);
+      var idx = path.indexOf("/p/");
+      var base = idx !== -1 ? path.slice(0, idx + 1) : "/";
+      if (!base) base = "/";
+
+      var target = base;
+      if (match && match[1]) {
+        var params = new URLSearchParams(search);
+        params.set("tag", match[1]);
+        target = base + "?" + params.toString();
+      } else if (search) {
+        target = base + search;
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family: system-ui, sans-serif; padding: 24px;">Redirecting to PawVault pet tag...</p>
+</body>
+</html>
