@@ -1,1 +1,29 @@
+name: Pages & Privacy Check
 
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          test -f index.html
+          test -f 404.html
+          test -f data/tags/README.md
+
+      - name: Guard against raw phone numbers in data/tags
+        run: |
+          if [ -d data/tags ]; then
+            if grep -rnE '(\+62|08[0-9]{8,13}|\+[1-9][0-9]{7,14})' data/tags/ --exclude='README.md'; then
+              echo "Potential phone number detected in data/tags/"
+              exit 1
+            fi
+          fi
