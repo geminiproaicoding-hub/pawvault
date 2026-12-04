@@ -36,4 +36,319 @@
       box-shadow: 0 10px 28px rgba(19, 78, 66, 0.08);
     }
     .header {
-      background: linear-gradient(135deg, var(--sage-dark),
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage-light));
+      color: #fff;
+      padding: 20px 22px;
+    }
+    .brand {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #a2f2dc;
+      text-transform: uppercase;
+    }
+    .tag-code {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #dff4ee;
+      font-weight: 600;
+    }
+    .body { padding: 20px 22px; display: grid; gap: 14px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .status-lost { background: var(--alert-bg); color: var(--alert-red); }
+    .status-safe { background: var(--sage-tint); color: var(--sage); }
+    .status-unknown { background: #eef1f0; color: var(--muted); }
+    .pet-name { font-size: 24px; font-weight: 800; color: var(--sage-dark); }
+    .pet-meta { font-size: 14px; color: var(--muted); }
+    .box {
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .box-alert {
+      background: #fff6f5;
+      border-color: #f3c6c2;
+      color: var(--alert-red);
+    }
+    .box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .box-alert .box-label { color: var(--alert-red); }
+    .actions { display: grid; gap: 10px; margin-top: 4px; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--sage); color: #fff; }
+    .btn-danger { background: var(--alert-red); color: #fff; }
+    .btn-secondary {
+      background: var(--sage-tint);
+      color: var(--sage-dark);
+      border: 1px solid #bfe0d6;
+    }
+    .privacy-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 4px;
+    }
+    .relay-form {
+      display: none;
+      gap: 10px;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .relay-form.open { display: grid; }
+    textarea, input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="brand">PawVault • Safe Pet Tag</div>
+      <div class="tag-code" id="tagDisplay">Tag ID: -</div>
+    </div>
+    <div class="body" id="appContent">
+      <p class="pet-meta">Loading pet tag status...</p>
+    </div>
+  </main>
+
+  <script>
+    window.PAWVAULT_TAG_API_BASE = window.PAWVAULT_TAG_API_BASE || "";
+    window.PAWVAULT_RELAY_ENDPOINT = "https://pawvault-relay.geminiproaicoding.workers.dev";
+
+    const TAG_REGEX = /^[A-Za-z0-9_-]{3,32}$/;
+
+    function getTagCode() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("tag");
+      if (fromQuery) return fromQuery.trim().toUpperCase();
+      const match = window.location.pathname.match(/\/p\/([A-Za-z0-9_-]+)/);
+      return match ? match[1].trim().toUpperCase() : "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchTagData(tagCode) {
+      if (!tagCode || !TAG_REGEX.test(tagCode)) {
+        return { found: false, reason: "Invalid or missing tag code." };
+      }
+
+      if (window.PAWVAULT_TAG_API_BASE) {
+        const base = window.PAWVAULT_TAG_API_BASE.replace(/\/+$/, "");
+        const res = await fetch(`${base}/${encodeURIComponent(tagCode)}`, { cache: "no-store" });
+        if (!res.ok) return { found: false, reason: "Tag not found on service." };
+        return { found: true, data: await res.json() };
+      }
+
+      const localUrl = `./data/tags/${encodeURIComponent(tagCode)}.json`;
+      const res = await fetch(localUrl, { cache: "no-store" });
+      if (!res.ok) {
+        return { found: false, reason: "Tag profile not published yet." };
+      }
+      return { found: true, data: await res.json() };
+    }
+
+    function renderNotFound(tagCode, reason) {
+      document.getElementById("tagDisplay").textContent = "Tag ID: " + (tagCode || "UNKNOWN");
+      const container = document.getElementById("appContent");
+      container.innerHTML = `
+        <div class="status-pill status-unknown">TAG UNREGISTERED OR UNPUBLISHED</div>
+        <div>
+          <div class="pet-name">Tag Not Found</div>
+          <div class="pet-meta">${escapeHtml(reason)}</div>
+        </div>
+        <div class="box">
+          <div class="box-label">How to Publish</div>
+          <div>Open PawVault on your device to generate or link your QR tag, then publish its non-sensitive public tag JSON file.</div>
+        </div>
+        <div class="privacy-note">
+          Home address and raw phone numbers are never shown on this page.
+        </div>
+      `;
+    }
+
+    function renderProfile(tagCode, raw) {
+      const data = raw || {};
+      document.getElementById("tagDisplay").textContent = "Tag ID: " + tagCode;
+      const container = document.getElementById("appContent");
+      const isLost = Boolean(data.isLostModeActive);
+      const name = String(data.name || "Registered Pet");
+      const metaText = [data.species, data.breed].filter(Boolean).join(" • ");
+
+      const statusHtml = isLost
+        ? `<div class="status-pill status-lost">LOST PET • PLEASE HELP GET ME HOME</div>`
+        : `<div class="status-pill status-safe">SAFE AT HOME • LOST MODE OFF</div>`;
+
+      let detailsHtml = "";
+      if (isLost) {
+        if (data.lastSeenArea) {
+          detailsHtml += `
+            <div class="box box-alert">
+              <div class="box-label">Last Seen General Area</div>
+              <div>${escapeHtml(data.lastSeenArea)}</div>
+            </div>`;
+        }
+        if (data.lostNote) {
+          detailsHtml += `
+            <div class="box">
+              <div class="box-label">Care &amp; Approach Note</div>
+              <div>${escapeHtml(data.lostNote)}</div>
+            </div>`;
+        }
+        if (data.allergies) {
+          detailsHtml += `
+            <div class="box box-alert">
+              <div class="box-label">Allergy / Special Note</div>
+              <div>${escapeHtml(data.allergies)}</div>
+            </div>`;
+        }
+      } else {
+        detailsHtml += `
+          <div class="box">
+            <div class="box-label">Privacy Mode Active</div>
+            <div>Lost emergency details are hidden because Lost Pet Mode is currently OFF.</div>
+          </div>`;
+      }
+
+      const shareUrl = window.location.href;
+      const shareText = isLost
+        ? `LOST PET ALERT: ${name}${data.lastSeenArea ? " seen near " + data.lastSeenArea : ""}. Safe profile: ${shareUrl}`
+        : `Pet Tag Profile for ${name}: ${shareUrl}`;
+
+      container.innerHTML = `
+        ${statusHtml}
+        <div>
+          <div class="pet-name">${escapeHtml(name)}</div>
+          ${metaText ? `<div class="pet-meta">${escapeHtml(metaText)}</div>` : ""}
+        </div>
+        ${detailsHtml}
+        <div class="actions">
+          <button type="button" class="${isLost ? "btn-danger" : "btn-primary"}" id="toggleRelayBtn">
+            ${isLost ? "Contact Owner (Safe Message)" : "Send Found / Safe Note"}
+          </button>
+          <button type="button" class="btn-secondary" id="shareBtn">
+            Share Link / Alert
+          </button>
+        </div>
+        <form class="relay-form" id="relayForm">
+          <div class="box-label">Safe Message to Owner (No Raw Phone Exposed)</div>
+          <input type="text" id="finderArea" placeholder="Found area / landmark (optional)" maxlength="120" />
+          <textarea id="finderMsg" rows="3" placeholder="Write a message for the owner..." maxlength="600" required></textarea>
+          <button type="submit" class="btn-primary" id="sendRelayBtn">Send Safe Message</button>
+          <div id="relayStatus" class="pet-meta"></div>
+        </form>
+        <div class="privacy-note">
+          Home address and raw phone numbers are never shown on this page.
+        </div>
+      `;
+
+      document.getElementById("toggleRelayBtn").addEventListener("click", () => {
+        document.getElementById("relayForm").classList.toggle("open");
+      });
+
+      document.getElementById("relayForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("relayStatus");
+        const sendBtn = document.getElementById("sendRelayBtn");
+        const areaVal = document.getElementById("finderArea").value.trim();
+        const msgVal = document.getElementById("finderMsg").value.trim();
+        if (!msgVal) return;
+
+        if (!window.PAWVAULT_RELAY_ENDPOINT) {
+          statusEl.textContent = "Relay endpoint is not configured yet.";
+          return;
+        }
+
+        sendBtn.disabled = true;
+        statusEl.textContent = "Sending...";
+        try {
+          const resp = await fetch(window.PAWVAULT_RELAY_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              tagCode: tagCode,
+              area: areaVal,
+              message: msgVal,
+              submittedAt: new Date().toISOString()
+            })
+          });
+          if (!resp.ok) throw new Error("Failed");
+          statusEl.textContent = "Safe message delivered.";
+          e.target.reset();
+        } catch (_) {
+          statusEl.textContent = "Could not send message right now. Please try again.";
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: `PawVault • ${name}`, text: shareText, url: shareUrl });
+            return;
+          } catch (_) {}
+        }
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(shareText);
+          alert("Link & alert text copied.");
+        }
+      });
+    }
+
+    (async function init() {
+      const tagCode = getTagCode();
+      try {
+        const result = await fetchTagData(tagCode);
+        if (!result.found) {
+          renderNotFound(tagCode, result.reason);
+          return;
+        }
+        renderProfile(tagCode, result.data);
+      } catch (_) {
+        renderNotFound(tagCode, "Unable to load tag record.");
+      }
+    })();
+  </script>
+</body>
+</html>
