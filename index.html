@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -149,36 +149,36 @@
 <body>
   <div class="wrap">
     <div id="petCard" class="card">
-      <div id="loadingText">Memuat profil hewan...</div>
+      <div id="loadingText">Loading pet profile...</div>
     </div>
 
     <div id="formCard" class="card" style="display:none;">
-      <h2 style="margin:0 0 4px;font-size:18px;">Kirim Info ke Pemilik</h2>
+      <h2 style="margin:0 0 4px;font-size:18px;">Send Sighting to Owner</h2>
       <p class="sub" style="margin-bottom:8px;">
-        Laporan ini langsung mengirim notifikasi ke aplikasi PawVault di HP pemilik secara aman.
+        Your message sends an instant alert directly to the owner's PawVault app.
       </p>
 
       <form id="finderForm">
-        <label for="finderName">Nama Anda *</label>
-        <input id="finderName" name="finderName" type="text" maxlength="80" required placeholder="Contoh: Budi" />
+        <label for="finderName">Your Name *</label>
+        <input id="finderName" name="finderName" type="text" maxlength="80" required placeholder="e.g. Alex" />
 
-        <label for="finderContact">Nomor HP / WhatsApp yang bisa dihubungi *</label>
-        <input id="finderContact" name="finderContact" type="text" maxlength="80" required placeholder="Contoh: 0812xxxxxxx" />
+        <label for="finderContact">Phone / WhatsApp Number *</label>
+        <input id="finderContact" name="finderContact" type="text" maxlength="80" required placeholder="e.g. +1 555 012 3456" />
 
-        <label for="locationText">Lokasi hewan ditemukan / terlihat *</label>
-        <input id="locationText" name="locationText" type="text" maxlength="160" required placeholder="Contoh: Depan Taman Melati" />
+        <label for="locationText">Location Seen / Found *</label>
+        <input id="locationText" name="locationText" type="text" maxlength="160" required placeholder="e.g. Near Central Park Gate" />
 
-        <label for="message">Catatan tambahan (opsional)</label>
-        <textarea id="message" name="message" maxlength="500" placeholder="Kondisi hewan, masih di lokasi atau diamankan sementara, dll."></textarea>
+        <label for="message">Additional Notes (optional)</label>
+        <textarea id="message" name="message" maxlength="500" placeholder="Pet's condition, whether the pet is safe with you, etc."></textarea>
 
-        <button id="submitBtn" type="submit">Kirim Notifikasi ke Pemilik</button>
+        <button id="submitBtn" type="submit">Notify Pet Owner</button>
       </form>
 
       <div id="formStatus" class="status"></div>
     </div>
 
     <p class="privacy">
-      PawVault Safe Tag • Data pribadi pemilik (alamat rumah / telepon) dilindungi.
+      PawVault Safe Tag • Owner personal phone and home address are kept private.
     </p>
   </div>
 
@@ -216,8 +216,8 @@
       if (!tagCode) {
         petCard.innerHTML = `
           <span class="badge badge-safe">PawVault Safe Tag</span>
-          <h1>Kode Tag Tidak Ditemukan</h1>
-          <p class="sub">Silakan pindai ulang QR Code pada kalung atau poster hewan.</p>
+          <h1>Tag Code Not Found</h1>
+          <p class="sub">Please scan the QR code on the pet's collar tag or poster again.</p>
         `;
         return;
       }
@@ -227,8 +227,8 @@
         if (!res.ok) {
           petCard.innerHTML = `
             <span class="badge badge-lost">Tag: ${escapeHtml(tagCode)}</span>
-            <h1>Profil Belum Tersedia</h1>
-            <p class="sub">Tag ini belum disinkronkan oleh pemilik atau tidak ditemukan.</p>
+            <h1>Profile Not Available</h1>
+            <p class="sub">This tag has not been synced by the owner yet or could not be found.</p>
           `;
           return;
         }
@@ -239,23 +239,23 @@
 
         petCard.innerHTML = `
           <span class="badge ${isLost ? "badge-lost" : "badge-safe"}">
-            ${isLost ? "HEWAN HILANG / LOST PET" : "PAWVAULT SAFE TAG"} • ${escapeHtml(pet.tagCode || tagCode)}
+            ${isLost ? "LOST PET ALERT" : "PAWVAULT SAFE TAG"} • ${escapeHtml(pet.tagCode || tagCode)}
           </span>
-          <h1>${escapeHtml(pet.name || "Hewan Peliharaan")}</h1>
+          <h1>${escapeHtml(pet.name || "Pet")}</h1>
           <p class="sub">${escapeHtml(speciesBreed)}</p>
           ${isLost && pet.lastSeenArea ? `
             <div class="info-box lost">
-              <strong>Area Terakhir Terlihat</strong>
+              <strong>Last Seen Area</strong>
               ${escapeHtml(pet.lastSeenArea)}
             </div>` : ""}
           ${isLost && pet.lostNote ? `
             <div class="info-box">
-              <strong>Catatan Penanganan</strong>
+              <strong>Care / Approach Note</strong>
               ${escapeHtml(pet.lostNote)}
             </div>` : ""}
           ${isLost && pet.allergies ? `
             <div class="info-box">
-              <strong>Alergi / Catatan Medis</strong>
+              <strong>Allergies / Medical Note</strong>
               ${escapeHtml(pet.allergies)}
             </div>` : ""}
         `;
@@ -263,9 +263,9 @@
         formCard.style.display = "block";
       } catch (err) {
         petCard.innerHTML = `
-          <span class="badge badge-lost">Gagal Memuat</span>
-          <h1>Koneksi Bermasalah</h1>
-          <p class="sub">Tidak dapat menghubungi server PawVault. Coba muat ulang halaman.</p>
+          <span class="badge badge-lost">Connection Error</span>
+          <h1>Unable to Load Profile</h1>
+          <p class="sub">Could not reach PawVault server. Please refresh this page.</p>
         `;
       }
     }
@@ -275,7 +275,7 @@
       formStatus.className = "status";
       formStatus.style.display = "none";
       submitBtn.disabled = true;
-      submitBtn.textContent = "Mengirim...";
+      submitBtn.textContent = "Sending...";
 
       const payload = {
         finderName: document.getElementById("finderName").value.trim(),
@@ -294,18 +294,18 @@
 
         if (res.ok && data.ok) {
           formStatus.className = "status ok";
-          formStatus.textContent = "Terima kasih! Laporan berhasil dikirim ke pemilik hewan.";
+          formStatus.textContent = "Thank you! Your sighting alert has been sent to the owner.";
           finderForm.reset();
         } else {
           formStatus.className = "status err";
-          formStatus.textContent = `Gagal mengirim laporan (${data.error || res.status}). Silakan coba lagi.`;
+          formStatus.textContent = `Failed to send alert (${data.error || res.status}). Please try again.`;
         }
       } catch (err) {
         formStatus.className = "status err";
-        formStatus.textContent = "Gagal terhubung ke server. Periksa koneksi internet Anda.";
+        formStatus.textContent = "Network error. Please check your internet connection and try again.";
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Kirim Notifikasi ke Pemilik";
+        submitBtn.textContent = "Notify Pet Owner";
       }
     });
 
