@@ -3,29 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PawVault • Redirecting...</title>
-  <script>
-    (function () {
-      var path = window.location.pathname || "/";
-      var search = window.location.search || "";
-      var match = path.match(/\/p\/([A-Za-z0-9_-]+)/);
-      var idx = path.indexOf("/p/");
-      var base = idx !== -1 ? path.slice(0, idx + 1) : "/";
-      if (!base) base = "/";
-
-      var target = base;
-      if (match && match[1]) {
-        var params = new URLSearchParams(search);
-        params.set("tag", match[1]);
-        target = base + "?" + params.toString();
-      } else if (search) {
-        target = base + search;
-      }
-      window.location.replace(target);
-    })();
-  </script>
+  <title>PawVault — Safe Pet Tag</title>
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #134e42;
+      --brand-light: #ecfdf5;
+      --brand-border: #a7f3d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .badge-lost {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .badge-safe {
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+    }
+    h1 {
+      margin: 10px 0 4px;
+      font-size: 24px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .info-box strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .info-box.lost {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 12px 0 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid #1b6b5a;
+      border-color: #1b6b5a;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.ok {
+      display: block;
+      background: var(--brand-light);
+      border: 1px solid var(--brand-border);
+      color: #065f46;
+    }
+    .status.err {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+    .privacy {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
 </head>
 <body>
-  <p style="font-family: system-ui, sans-serif; padding: 24px;">Redirecting to PawVault pet tag...</p>
+  <div class="wrap">
+    <div id="petCard" class="card">
+      <div id="loadingText">Loading pet profile...</div>
+    </div>
+
+    <div id="formCard" class="card" style="display:none;">
+      <h2 style="margin:0 0 4px;font-size:18px;">Send Sighting to Owner</h2>
+      <p class="sub" style="margin-bottom:8px;">
+        Your message sends an instant alert directly to the owner's PawVault app.
+      </p>
+
+      <form id="finderForm">
+        <label for="finderName">Your Name *</label>
+        <input id="finderName" name="finderName" type="text" maxlength="80" required placeholder="e.g. Alex" />
+
+        <label for="finderContact">Phone / WhatsApp Number *</label>
+        <input id="finderContact" name="finderContact" type="text" maxlength="80" required placeholder="e.g. +1 555 012 3456" />
+
+        <label for="locationText">Location Seen / Found *</label>
+        <input id="locationText" name="locationText" type="text" maxlength="160" required placeholder="e.g. Near Central Park Gate" />
+
+        <label for="message">Additional Notes (optional)</label>
+        <textarea id="message" name="message" maxlength="500" placeholder="Pet's condition, whether the pet is safe with you, etc."></textarea>
+
+        <button id="submitBtn" type="submit">Notify Pet Owner</button>
+      </form>
+
+      <div id="formStatus" class="status"></div>
+    </div>
+
+    <p class="privacy">
+      PawVault Safe Tag • Owner personal phone and home address are kept private.
+    </p>
+  </div>
+
+  <script>
+    const WORKER_BASE = "https://pawvault-relay.pawvault.workers.dev";
+
+    function extractTagCode() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = (params.get("tag") || "").trim();
+      if (fromQuery) return fromQuery.toUpperCase();
+
+      const match = window.location.pathname.match(/\/p\/([A-Za-z0-9_-]{3,32})\/?$/i);
+      if (match && match[1]) return match[1].toUpperCase();
+
+      return "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const tagCode = extractTagCode();
+    const petCard = document.getElementById("petCard");
+    const formCard = document.getElementById("formCard");
+    const finderForm = document.getElementById("finderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    async function loadPetProfile() {
+      if (!tagCode) {
+        petCard.innerHTML = `
+          <span class="badge badge-safe">PawVault Safe Tag</span>
+          <h1>Tag Code Not Found</h1>
+          <p class="sub">Please scan the QR code on the pet's collar tag or poster again.</p>
+        `;
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WORKER_BASE}/tag/${encodeURIComponent(tagCode)}`);
+        if (!res.ok) {
+          petCard.innerHTML = `
+            <span class="badge badge-lost">Tag: ${escapeHtml(tagCode)}</span>
+            <h1>Profile Not Available</h1>
+            <p class="sub">This tag has not been synced by the owner yet or could not be found.</p>
+          `;
+          return;
+        }
+
+        const pet = await res.json();
+        const isLost = Boolean(pet.isLostModeActive);
+        const speciesBreed = [pet.species, pet.breed].filter(Boolean).join(" • ");
+
+        petCard.innerHTML = `
+          <span class="badge ${isLost ? "badge-lost" : "badge-safe"}">
+            ${isLost ? "LOST PET ALERT" : "PAWVAULT SAFE TAG"} • ${escapeHtml(pet.tagCode || tagCode)}
+          </span>
+          <h1>${escapeHtml(pet.name || "Pet")}</h1>
+          <p class="sub">${escapeHtml(speciesBreed)}</p>
+          ${isLost && pet.lastSeenArea ? `
+            <div class="info-box lost">
+              <strong>Last Seen Area</strong>
+              ${escapeHtml(pet.lastSeenArea)}
+            </div>` : ""}
+          ${isLost && pet.lostNote ? `
+            <div class="info-box">
+              <strong>Care / Approach Note</strong>
+              ${escapeHtml(pet.lostNote)}
+            </div>` : ""}
+          ${isLost && pet.allergies ? `
+            <div class="info-box">
+              <strong>Allergies / Medical Note</strong>
+              ${escapeHtml(pet.allergies)}
+            </div>` : ""}
+        `;
+
+        formCard.style.display = "block";
+      } catch (err) {
+        petCard.innerHTML = `
+          <span class="badge badge-lost">Connection Error</span>
+          <h1>Unable to Load Profile</h1>
+          <p class="sub">Could not reach PawVault server. Please refresh this page.</p>
+        `;
+      }
+    }
+
+    finderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "status";
+      formStatus.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const payload = {
+        finderName: document.getElementById("finderName").value.trim(),
+        finderContact: document.getElementById("finderContact").value.trim(),
+        locationText: document.getElementById("locationText").value.trim(),
+        message: document.getElementById("message").value.trim(),
+      };
+
+      try {
+        const res = await fetch(`${WORKER_BASE}/report/${encodeURIComponent(tagCode)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          formStatus.className = "status ok";
+          formStatus.textContent = "Thank you! Your sighting alert has been sent to the owner.";
+          finderForm.reset();
+        } else {
+          formStatus.className = "status err";
+          formStatus.textContent = `Failed to send alert (${data.error || res.status}). Please try again.`;
+        }
+      } catch (err) {
+        formStatus.className = "status err";
+        formStatus.textContent = "Network error. Please check your internet connection and try again.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Notify Pet Owner";
+      }
+    });
+
+    loadPetProfile();
+  </script>
 </body>
 </html>
