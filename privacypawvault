@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy • PawVault</title>
+  <style>
+    :root {
+      --sage-dark: #134e42;
+      --sage: #1b6b5a;
+      --sage-light: #237d6a;
+      --sage-tint: #e6f4f0;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #16201d;
+      --muted: #52615c;
+      --border: #d7e2dd;
+      --alert-bg: #fff6f5;
+      --alert-border: #f3c6c2;
+      --alert-text: #8c1d18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(19, 78, 66, 0.08);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage-light));
+      color: #ffffff;
+      padding: 28px 28px 24px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #a2f2dc;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #dff4ee;
+    }
+
+    .content {
+      padding: 28px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .summary-box {
+      background: var(--sage-tint);
+      border: 1px solid #bfe0d6;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      color: var(--sage-dark);
+    }
+
+    .summary-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    section {
+      display: grid;
+      gap: 10px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 14.5px;
+    }
+
+    li strong {
+      color: var(--sage-dark);
+    }
+
+    .disclaimer-box {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 14px;
+      color: var(--alert-text);
+    }
+
+    .disclaimer-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-card {
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+    }
+
+    a {
+      color: var(--sage);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 28px;
+      background: #f8faf9;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .header, .content {
+        padding: 20px;
+      }
+      .header h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">PawVault • Pet Health Passport &amp; Safe QR Tag</div>
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        App Package: <strong>com.pawvault.app</strong> &nbsp;•&nbsp; Effective Date: <strong>December 7, 2026</strong>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="summary-box">
+        <strong>Privacy-First Summary</strong>
+        PawVault is built with an offline-first architecture. Your pet profiles, photos, medical history,
+        weight logs, supplies, daily care logs, and reminders are stored locally on your device—with
+        no account registration, no third-party advertising, and no behavioral analytics trackers.
+        Online communication is used strictly when you activate optional online features such as the
+        Lost-Pet QR Tag, direct push finder alerts, or Google Play purchases.
+      </div>
+
+      <section>
+        <h2>1. Introduction</h2>
+        <p>
+          This Privacy Policy explains how <strong>PawVault</strong> ("we", "our", or "the app",
+          Android package <code>com.pawvault.app</code>) handles information when you use our Android
+          application and the companion public QR pet tag web page. By using PawVault, you agree to
+          the practices described in this policy.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>
+          By default, all core pet management records are stored exclusively in local storage on your
+          Android device and are never uploaded to our servers:
+        </p>
+        <ul>
+          <li><strong>Pet Profiles &amp; Medical Vault:</strong> Pet name, species, breed, birth/adoption date, microchip number, allergies, vaccination records, vet visits, weight logs, daily care logs, and food/supply stock counts.</li>
+          <li><strong>Photos &amp; Document Attachments:</strong> Pet profile photos and medical document photos (such as vaccine stickers or prescriptions) selected via the Android Photo Picker or captured with your device camera are compressed and saved locally on your device.</li>
+          <li><strong>Alarms, Reminders &amp; Home Screen Widget:</strong> Medication alarms, smart daily care schedules, Quiet Hours settings, and Home Screen Widget data are processed locally.</li>
+          <li><strong>Biometric / PIN App Lock:</strong> Optional app lock relies solely on Android's system biometric and screen-lock framework. PawVault never accesses, collects, or stores your fingerprints, face data, or device PIN.</li>
+          <li><strong>Backups &amp; Exports:</strong> Vet Summary PDFs, shareable Lost-Pet QR posters, printable QR tags, JSON/ZIP backups, and Scheduled Auto-Backups are generated locally on your device. Files are only shared or saved to a folder when you explicitly choose to do so.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Information Processed for Online Features</h2>
+        <p>
+          PawVault does not require user accounts or login credentials. Certain optional features
+          require limited data transmission solely to deliver the requested functionality:
+        </p>
+
+        <h3>A. Lost-Pet QR Tag &amp; Public Tag Profile</h3>
+        <ul>
+          <li><strong>What Is Synced:</strong> When you enable or sync a pet's QR Tag, only non-sensitive public profile fields are transmitted to our relay service so anyone scanning the collar QR code can view the tag page: <em>tag code, pet name, species, breed, and Lost Mode status</em>. While <strong>Lost Mode is ON</strong>, your chosen <em>general last seen area, care/approach note, and allergy/medical note</em> are also displayed.</li>
+          <li><strong>What Is Never Uploaded:</strong> Your personal phone number, email address, and exact home street address are never uploaded to our servers or displayed on the public QR tag page.</li>
+          <li><strong>Tag Security Key:</strong> Each QR tag is protected by a unique cryptographic key generated on your device so only your device (or your restored backup) can update your pet's tag status.</li>
+        </ul>
+
+        <h3>B. Direct Push Finder Alerts (Firebase Cloud Messaging)</h3>
+        <ul>
+          <li><strong>Device Push Token:</strong> To deliver urgent notifications directly to your PawVault <em>Finder Alerts Inbox</em> when someone scans your pet's QR tag and submits a sighting report, the app registers a Firebase Cloud Messaging (FCM) push token associated with your tag on our relay service.</li>
+          <li><strong>Finder Sighting Reports:</strong> When a finder submits a message through the public QR webpage, the finder's message, optional sighting area/location, and any optional callback contact they voluntarily provide are relayed directly to the pet owner's device and stored locally in the owner's Finder Inbox.</li>
+          <li><strong>Anti-Spam Protection:</strong> To prevent automated spam or abuse on the public QR tag form, our relay service may temporarily process the submitter's IP address for short-lived rate limiting (automatically cleared within minutes).</li>
+        </ul>
+
+        <h3>C. Optional In-App Purchases (Google Play Billing)</h3>
+        <p>
+          Optional <strong>PawVault Pro</strong> subscriptions (Monthly or Yearly) and one-time
+          <strong>Lifetime Pro</strong> purchases are processed exclusively by Google Play Billing.
+          PawVault does not collect, view, or store your credit card or payment account details; the
+          app only verifies your active Google Play entitlement locally.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Device Permissions We Use</h2>
+        <ul>
+          <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used to display medication alarms, daily care reminders, low-stock alerts, and urgent Lost-Pet QR finder notifications.</li>
+          <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> Used so critical medication and vaccine alarms ring on time even without internet and reschedule automatically after device restarts.</li>
+          <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used only for Lost-Pet QR Tag syncing, receiving direct push finder alerts, and verifying Google Play Billing purchases.</li>
+          <li><strong>Biometrics (<code>USE_BIOMETRIC</code>):</strong> Used only if you turn on App Lock or verify sensitive deletion actions.</li>
+          <li><strong>Camera (Optional):</strong> Used only when you choose to take a photo of your pet or a medical document. Gallery selections use the privacy-preserving Android Photo Picker without broad storage access.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Third-Party Service Providers</h2>
+        <p>
+          PawVault does not sell, rent, or trade your personal data, and does not include third-party
+          advertising SDKs. We rely on the following infrastructure providers strictly to operate the
+          features described above:
+        </p>
+        <ul>
+          <li><strong>Google Firebase Cloud Messaging (FCM):</strong> Delivers direct push notifications for Lost-Pet QR finder reports (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>).</li>
+          <li><strong>Google Play Billing:</strong> Processes optional Pro subscriptions and Lifetime purchases (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>).</li>
+          <li><strong>Cloudflare Workers &amp; KV:</strong> Hosts the privacy-safe QR tag API and anti-spam finder message relay (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>).</li>
+          <li><strong>GitHub Pages:</strong> Hosts the static public QR tag viewer web page (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Data Retention, Control &amp; Deletion</h2>
+        <ul>
+          <li><strong>Local Data Erasure:</strong> You can delete individual pet profiles at any time or permanently erase all app records, photos, alarms, and finder reports directly inside the app via <strong>Vault &rarr; Privacy, Legal &amp; Data Control &rarr; Delete All Local Data</strong>. Uninstalling PawVault also removes all local app data from your device.</li>
+          <li><strong>Hiding Emergency Details:</strong> Turning OFF <strong>Lost Pet Mode</strong> immediately clears your pet's last seen area, care note, and allergy alert from the public QR webpage.</li>
+          <li><strong>Server-Side Tag Removal:</strong> Because PawVault does not collect user accounts or emails, if you would like a synced public QR tag record removed from our relay server after uninstalling the app, email us with your 8-character Tag Code (e.g., <code>PV-XXXXXXXX</code>) at the contact address below and we will delete the record promptly.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Children's Privacy</h2>
+        <p>
+          PawVault is a general-audience pet care tool and is not directed to children under the age
+          of 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly
+          collect personal information from children. If you believe a child has submitted personal
+          information through our public QR finder form, please contact us so we can promptly remove it.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Veterinary Care Disclaimer</h2>
+        <div class="disclaimer-box">
+          <strong>Informational Tool Only</strong>
+          PawVault is a personal pet care organizer, reminder, and QR identification tool. Weight
+          trend alerts, wellness scores, and symptom summaries are provided for informational purposes
+          only and do not constitute veterinary diagnosis, medical advice, or treatment. Always
+          consult a licensed veterinarian for medical decisions or emergencies.
+        </div>
+      </section>
+
+      <section>
+        <h2>9. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect app updates or legal
+          requirements. Any changes will be posted on this page with an updated Effective Date.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. Contact Us</h2>
+        <div class="contact-card">
+          If you have any questions about this Privacy Policy, data deletion requests, or PawVault's
+          privacy practices, please contact the developer:<br /><br />
+          <strong>App:</strong> PawVault (<code>com.pawvault.app</code>)<br />
+          <strong>Email:</strong> <a href="mailto:[REPLACE_WITH_YOUR_SUPPORT_EMAIL]">[REPLACE_WITH_YOUR_SUPPORT_EMAIL]</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      &copy; 2026 PawVault. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
