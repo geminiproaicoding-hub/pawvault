@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B6B5A" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PawVault Family Care Checklist</title>
+  <style>
+    :root {
+      --bg: #F7F9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF4F0;
+      --surface-elevated: #FFFFFF;
+      --border: #D4DFD8;
+      --border-subtle: rgba(27, 107, 90, 0.14);
+
+      --sage: #1B6B5A;
+      --sage-dark: #134E42;
+      --sage-soft: #C8EDE2;
+      --sage-on-soft: #002019;
+
+      --terra: #C85A28;
+      --terra-soft: #FFEDE4;
+      --terra-on-soft: #4A1803;
+
+      --danger: #B3261E;
+      --danger-soft: #FCE8E6;
+      --danger-on-soft: #5F110C;
+
+      --text: #151E1B;
+      --text-muted: #56655F;
+      --text-faint: #7C8B85;
+
+      --shadow-sm: 0 2px 8px rgba(17, 46, 39, 0.05);
+      --shadow-md: 0 8px 24px rgba(17, 46, 39, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101412;
+      --surface: #171D1A;
+      --surface-soft: #212A26;
+      --surface-elevated: #1D2521;
+      --border: #2B3630;
+      --border-subtle: rgba(134, 214, 193, 0.18);
+
+      --sage: #86D6C1;
+      --sage-dark: #A2F2DC;
+      --sage-soft: #0A4639;
+      --sage-on-soft: #B4F5E2;
+
+      --terra: #FFB598;
+      --terra-soft: #4F200B;
+      --terra-on-soft: #FFDBCD;
+
+      --danger: #F2B8B5;
+      --danger-soft: #4D1916;
+      --danger-on-soft: #FFDAD7;
+
+      --text: #ECF2EE;
+      --text-muted: #A6B6AF;
+      --text-faint: #7E8E87;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      min-height: 100%;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px 48px;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+
+    /* Top Floating Toast Banner */
+    .toast-host {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      width: calc(100% - 28px);
+      max-width: 500px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .toast-host.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast-banner.tone-success {
+      border-color: rgba(27, 107, 90, 0.35);
+    }
+
+    .toast-banner.tone-error {
+      border-color: rgba(179, 38, 30, 0.45);
+    }
+
+    .toast-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .toast-banner.tone-error .toast-dot {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .toast-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .toast-msg {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      border-radius: 999px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #134E42, #237D6A);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #1D9A78;
+      box-shadow: 0 0 0 3px rgba(29, 154, 120, 0.18);
+    }
+
+    .live-dot.demo {
+      background: var(--terra);
+      box-shadow: 0 0 0 3px rgba(200, 90, 40, 0.18);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Demo Notice Banner */
+    .demo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--terra-soft);
+      color: var(--terra-on-soft);
+      border: 1px solid rgba(200, 90, 40, 0.28);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .demo-banner button {
+      border: 1px solid currentColor;
+      background: transparent;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Card Surface */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Caregiver Selector */
+    .caregiver-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--sage);
+    }
+
+    .chip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .chip.active {
+      color: #00382D;
+    }
+
+    .custom-caregiver-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--sage);
+    }
+
+    /* Pet Tabs */
+    .pet-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .pet-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pet-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pet-tab.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-on-soft);
+    }
+
+    .pet-tab-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    html[data-theme="dark"] .pet-tab-count {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Pet Hero Card */
+    .pet-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pet-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pet-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pet-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pet-name {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .species-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--sage);
+    }
+
+    .pet-details {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Progress Ring */
+    .progress-ring-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .progress-ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-label {
+      position: absolute;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--sage);
+    }
+
+    /* Alert & Vet Strip */
+    .allergy-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      color: var(--danger-on-soft);
+      border-left: 4px solid var(--danger);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .care-note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .vet-strip {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vet-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .vet-info strong {
+      color: var(--text);
+    }
+
+    .vet-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--terra-soft);
+      color: var(--terra-on-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Checklist Items */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .task-item.done {
+      background: var(--surface-soft);
+      border-color: var(--border-subtle);
+    }
+
+    .task-check-btn {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      margin-top: 2px;
+      border-radius: 10px;
+      border: 2px solid var(--sage);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .task-item.done .task-check-btn {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    html[data-theme="dark"] .task-item.done .task-check-btn {
+      color: #00382D;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .task-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-on-soft);
+    }
+
+    .task-badge.med {
+      background: var(--terra-soft);
+      color: var(--terra-on-soft);
+    }
+
+    .task-badge.due {
+      background: var(--danger-soft);
+      color: var(--danger-on-soft);
+    }
+
+    .task-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .task-done-meta {
+      margin-top: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 7px 12px;
+      min-height: 34px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--sage);
+    }
+
+    .btn-pill.primary {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .btn-pill.primary {
+      color: #00382D;
+    }
+
+    /* Quick Log Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 8px;
+      min-height: 70px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quick-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--sage);
+    }
+
+    .quick-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Activity Log */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .activity-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .activity-time {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 62px;
+      padding-top: 2px;
+    }
+
+    .activity-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .activity-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .activity-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Modal Dialog for Note */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 15, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-sub {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .preset-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastHost" class="toast-host" role="status" aria-live="polite">
+    <div id="toastBanner" class="toast-banner tone-success">
+      <div class="toast-dot" aria-hidden="true">✓</div>
+      <div class="toast-copy">
+        <div id="toastTitle" class="toast-title"></div>
+        <div id="toastMsg" class="toast-msg"></div>
+      </div>
+      <button id="toastCloseBtn" class="toast-close" type="button" aria-label="Close notification">✕</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 5.6V11.4C4.5 16.4 7.7 20.9 12 22.3C16.3 20.9 19.5 16.4 19.5 11.4V5.6L12 2.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="9.2" cy="10.2" r="1.15" fill="#A2F2DC"/>
+            <circle cx="14.8" cy="10.2" r="1.15" fill="#A2F2DC"/>
+            <circle cx="12" cy="8.5" r="1.15" fill="#A2F2DC"/>
+            <path d="M12 12.1C10.3 12.1 9 13.3 9 14.7C9 15.8 9.9 16.5 12 16.5C14.1 16.5 15 15.8 15 14.7C15 13.3 13.7 12.1 12 12.1Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PawVault Family Care</h1>
+          <div class="brand-sub">
+            <span id="liveDot" class="live-dot"></span>
+            <span id="syncStatusText">Connecting…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="icon-btn" type="button" title="Refresh checklist" aria-label="Refresh checklist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+        <button id="themeBtn" class="icon-btn" type="button" title="Toggle light or dark theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner" hidden>
+      <span>Preview Mode — Interactive sample data (saves locally in your browser).</span>
+      <button id="resetDemoBtn" type="button">Reset Demo</button>
+    </div>
+
+    <section class="card" aria-label="Caregiver selector">
+      <div class="card-header">
+        <div>
+          <h2 class="section-title">Who is checking in?</h2>
+          <div class="section-subtitle">Your name is attached to each update so nobody double-feeds.</div>
+        </div>
+      </div>
+      <div id="caregiverChips" class="caregiver-chips"></div>
+      <div id="customCaregiverRow" class="custom-caregiver-row" hidden>
+        <input id="customCaregiverInput" class="input-field" type="text" maxlength="32" aria-label="Custom caregiver name" placeholder="Enter your name (e.g. Grandma, Alex)" />
+        <button id="saveCaregiverBtn" class="btn-pill primary" type="button">Save</button>
+      </div>
+    </section>
+
+    <div id="petTabs" class="pet-tabs" role="tablist" aria-label="Pets"></div>
+
+    <section id="petHeroCard" class="card" aria-label="Pet summary"></section>
+
+    <section class="card" aria-label="Today's care checklist">
+      <div class="card-header">
+        <div>
+          <h2 class="section-title">Today's Care Checklist</h2>
+          <div id="checklistDateLabel" class="section-subtitle"></div>
+        </div>
+        <span id="checklistSummaryBadge" class="species-pill">0 / 0 done</span>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="card" aria-label="Quick care log">
+      <div class="card-header">
+        <div>
+          <h2 class="section-title">Quick Extra Log</h2>
+          <div class="section-subtitle">Log an unscheduled meal, water refill, potty check, or note.</div>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-btn" type="button" data-quick="MEAL">
+          <span>🍽️</span>
+          <span>Extra Meal</span>
+        </button>
+        <button class="quick-btn" type="button" data-quick="DRINK">
+          <span>💧</span>
+          <span>Fresh Water</span>
+        </button>
+        <button class="quick-btn" type="button" data-quick="HYGIENE">
+          <span>🐾</span>
+          <span>Potty / Litter</span>
+        </button>
+        <button class="quick-btn" type="button" data-quick="NOTE">
+          <span>📝</span>
+          <span>Care Note</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Today's family activity">
+      <div class="card-header">
+        <div>
+          <h2 class="section-title">Today's Family Activity</h2>
+          <div class="section-subtitle">Recent check-ins synced for this household</div>
+        </div>
+      </div>
+      <div id="activityList" class="activity-list"></div>
+    </section>
+
+    <p class="footer-note">
+      PawVault Family Care Checklist • Private household link • No app install or account required
+    </p>
+  </main>
+
+  <!-- Note Modal -->
+  <div id="noteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-card">
+      <h3 id="noteModalTitle" class="modal-title">Add Care Note</h3>
+      <p id="noteModalSub" class="modal-sub"></p>
+      <div id="presetNotes" class="preset-notes"></div>
+      <textarea id="noteInput" class="input-field" rows="3" maxlength="180" aria-label="Care note" placeholder="Optional note (e.g. Ate all, seemed energetic)"></textarea>
+      <div class="modal-footer">
+        <button id="noteCancelBtn" class="btn-pill" type="button">Cancel</button>
+        <button id="noteSaveBtn" class="btn-pill primary" type="button">Save Check-In</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const API_BASE = "https://pawvault-relay.pawvault.workers.dev/care/";
+      const STORAGE_CAREGIVER_KEY = "pawvault_care_caregiver_v1";
+      const STORAGE_THEME_KEY = "pawvault_care_theme_v1";
+      const STORAGE_DEMO_EVENTS_KEY = "pawvault_care_demo_events_v1";
+      const PRESET_CAREGIVERS = ["Mom", "Dad", "Partner", "Pet Sitter"];
+
+      const QUICK_META = {
+        MEAL: { title: "Extra Meal / Snack", presets: ["Ate all", "Ate half", "Refilled kibble"] },
+        DRINK: { title: "Fresh Water Refill", presets: ["Drank normally", "Refilled bowl", "Added ice"] },
+        HYGIENE: { title: "Potty / Litter Check", presets: ["Normal", "Cleaned litter box", "Soft stool"] },
+        NOTE: { title: "Family Care Note", presets: ["Playful & energetic", "Sleeping peacefully", "Needs refill soon"] }
+      };
+
+      const TASK_PRESETS = {
+        MEAL: ["Ate all", "Ate about half", "Given with warm water"],
+        DRINK: ["Refilled fresh water", "Drank well"],
+        MEDICATION: ["Given with food", "Full dose completed"],
+        HYGIENE: ["Normal", "Cleaned & refreshed"],
+        CARE: ["Completed smoothly", "Rescheduled slightly"]
+      };
+
+      function buildDemoPayload() {
+        const now = Date.now();
+        return {
+          householdTitle: "PawVault Family Care",
+          updatedAtMillis: now,
+          pets: [
+            {
+              petId: "pet-mochi",
+              name: "Mochi",
+              species: "Cat",
+              breed: "Domestic Shorthair",
+              ageText: "2 yrs 4 mos",
+              allergies: "Chicken protein, dairy",
+              careNotes: "Keep fresh water near window. Split wet food into small portions.",
+              vetClinicName: "GreenPaws Vet Clinic",
+              vetPhone: "+1 555 014 8820",
+              tasks: [
+                {
+                  taskId: "mochi-meal-am",
+                  type: "MEAL",
+                  title: "Morning Meal",
+                  scheduleLabel: "07:30 AM",
+                  instruction: "45g salmon kibble + 1 spoon wet food"
+                },
+                {
+                  taskId: "mochi-water",
+                  type: "DRINK",
+                  title: "Fresh Water Bowl",
+                  scheduleLabel: "09:00 AM",
+                  instruction: "Rinse fountain and refill filtered water"
+                },
+                {
+                  taskId: "mochi-med-pm",
+                  type: "MEDICATION",
+                  title: "Probiotic & Hairball Gel",
+                  scheduleLabel: "06:30 PM",
+                  instruction: "1 chewable treat with dinner",
+                  isDueSoon: true
+                },
+                {
+                  taskId: "mochi-meal-pm",
+                  type: "MEAL",
+                  title: "Evening Meal",
+                  scheduleLabel: "07:00 PM",
+                  instruction: "45g salmon kibble"
+                }
+              ]
+            },
+            {
+              petId: "pet-biscuit",
+              name: "Biscuit",
+              species: "Dog",
+              breed: "Golden Retriever",
+              ageText: "4 yrs 1 mo",
+              allergies: "",
+              careNotes: "Gentle walk after rain; wipe paws by the front door.",
+              vetClinicName: "GreenPaws Vet Clinic",
+              vetPhone: "+1 555 014 8820",
+              tasks: [
+                {
+                  taskId: "biscuit-meal-am",
+                  type: "MEAL",
+                  title: "Breakfast",
+                  scheduleLabel: "08:00 AM",
+                  instruction: "1.5 cups lamb & rice kibble"
+                },
+                {
+                  taskId: "biscuit-walk-pm",
+                  type: "HYGIENE",
+                  title: "Afternoon Walk & Potty",
+                  scheduleLabel: "04:30 PM",
+                  instruction: "20 min neighborhood loop"
+                },
+                {
+                  taskId: "biscuit-meal-pm",
+                  type: "MEAL",
+                  title: "Dinner",
+                  scheduleLabel: "06:30 PM",
+                  instruction: "1.5 cups + joint supplement"
+                }
+              ]
+            }
+          ],
+          events: [
+            {
+              eventId: "demo-1",
+              petId: "pet-mochi",
+              taskId: "mochi-meal-am",
+              type: "MEAL",
+              title: "Morning Meal",
+              caregiverName: "Mom",
+              note: "Ate all",
+              timestampMillis: now - 3 * 3600 * 1000,
+              action: "DONE"
+            },
+            {
+              eventId: "demo-2",
+              petId: "pet-mochi",
+              taskId: "mochi-water",
+              type: "DRINK",
+              title: "Fresh Water Bowl",
+              caregiverName: "Dad",
+              note: "Refilled filtered water",
+              timestampMillis: now - 95 * 60 * 1000,
+              action: "DONE"
+            },
+            {
+              eventId: "demo-3",
+              petId: "pet-biscuit",
+              taskId: "biscuit-meal-am",
+              type: "MEAL",
+              title: "Breakfast",
+              caregiverName: "Mom",
+              note: "Ate eagerly",
+              timestampMillis: now - 2 * 3600 * 1000,
+              action: "DONE"
+            }
+          ]
+        };
+      }
+
+      const state = {
+        token: extractShareToken(),
+        isDemo: false,
+        payload: null,
+        selectedPetId: null,
+        caregiver: loadCaregiver(),
+        isLoading: false,
+        pendingModal: null
+      };
+
+      const el = {
+        toastHost: document.getElementById("toastHost"),
+        toastBanner: document.getElementById("toastBanner"),
+        toastTitle: document.getElementById("toastTitle"),
+        toastMsg: document.getElementById("toastMsg"),
+        toastCloseBtn: document.getElementById("toastCloseBtn"),
+        liveDot: document.getElementById("liveDot"),
+        syncStatusText: document.getElementById("syncStatusText"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        demoBanner: document.getElementById("demoBanner"),
+        resetDemoBtn: document.getElementById("resetDemoBtn"),
+        caregiverChips: document.getElementById("caregiverChips"),
+        customCaregiverRow: document.getElementById("customCaregiverRow"),
+        customCaregiverInput: document.getElementById("customCaregiverInput"),
+        saveCaregiverBtn: document.getElementById("saveCaregiverBtn"),
+        petTabs: document.getElementById("petTabs"),
+        petHeroCard: document.getElementById("petHeroCard"),
+        checklistDateLabel: document.getElementById("checklistDateLabel"),
+        checklistSummaryBadge: document.getElementById("checklistSummaryBadge"),
+        taskList: document.getElementById("taskList"),
+        activityList: document.getElementById("activityList"),
+        noteModal: document.getElementById("noteModal"),
+        noteModalTitle: document.getElementById("noteModalTitle"),
+        noteModalSub: document.getElementById("noteModalSub"),
+        presetNotes: document.getElementById("presetNotes"),
+        noteInput: document.getElementById("noteInput"),
+        noteCancelBtn: document.getElementById("noteCancelBtn"),
+        noteSaveBtn: document.getElementById("noteSaveBtn")
+      };
+
+      let toastTimer = null;
+
+      function extractShareToken() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("demo") === "1") return "";
+        const qToken = (params.get("token") || "").trim();
+        if (qToken) return qToken;
+        const match = window.location.pathname.match(/\/care\/([A-Za-z0-9_-]{8,64})\/?$/);
+        return match ? match[1] : "";
+      }
+
+      function loadCaregiver() {
+        try {
+          const saved = localStorage.getItem(STORAGE_CAREGIVER_KEY);
+          if (saved && saved.trim()) return saved.trim();
+        } catch (_) {}
+        return "Mom";
+      }
+
+      function saveCaregiver(name) {
+        const clean = (name || "").trim().slice(0, 32) || "Family";
+        state.caregiver = clean;
+        try {
+          localStorage.setItem(STORAGE_CAREGIVER_KEY, clean);
+        } catch (_) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem(STORAGE_THEME_KEY); } catch (_) {}
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(STORAGE_THEME_KEY, next); } catch (_) {}
+      }
+
+      function showToast(tone, title, msg) {
+        el.toastBanner.className = `toast-banner tone-${tone === "error" ? "error" : "success"}`;
+        el.toastBanner.querySelector(".toast-dot").textContent = tone === "error" ? "!" : "✓";
+        el.toastTitle.textContent = title;
+        el.toastMsg.textContent = msg || "";
+        el.toastHost.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastHost.classList.remove("visible");
+        }, 3200);
+      }
+
+      function formatTime(ms) {
+        return new Date(ms).toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      function sanitizePhone(phone) {
+        return (phone || "").replace(/[^\d+]/g, "");
+      }
+
+      function getEffectiveEvents(petId) {
+        const raw = Array.isArray(state.payload?.events) ? state.payload.events : [];
+        return raw.filter((ev) => ev.petId === petId).sort((a, b) => (b.timestampMillis || 0) - (a.timestampMillis || 0));
+      }
+
+      function getTaskDoneMap(petId) {
+        const events = getEffectiveEvents(petId).slice().reverse();
+        const map = new Map();
+        for (const ev of events) {
+          if (!ev.taskId) continue;
+          if (ev.action === "UNDO") {
+            map.delete(ev.taskId);
+          } else {
+            map.set(ev.taskId, ev);
+          }
+        }
+        return map;
+      }
+
+      function getCurrentPet() {
+        const pets = state.payload?.pets || [];
+        if (!pets.length) return null;
+        return pets.find((p) => p.petId === state.selectedPetId) || pets[0];
+      }
+
+      function renderCaregivers() {
+        el.caregiverChips.replaceChildren();
+        const isCustom = !PRESET_CAREGIVERS.includes(state.caregiver);
+
+        PRESET_CAREGIVERS.forEach((name) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (state.caregiver === name ? " active" : "");
+          btn.textContent = name;
+          btn.addEventListener("click", () => {
+            saveCaregiver(name);
+            el.customCaregiverRow.hidden = true;
+            renderCaregivers();
+          });
+          el.caregiverChips.appendChild(btn);
+        });
+
+        const otherBtn = document.createElement("button");
+        otherBtn.type = "button";
+        otherBtn.className = "chip" + (isCustom ? " active" : "");
+        otherBtn.textContent = isCustom ? state.caregiver : "+ Other";
+        otherBtn.addEventListener("click", () => {
+          el.customCaregiverRow.hidden = !el.customCaregiverRow.hidden;
+          if (!el.customCaregiverRow.hidden) {
+            el.customCaregiverInput.value = isCustom ? state.caregiver : "";
+            el.customCaregiverInput.focus();
+          }
+        });
+        el.caregiverChips.appendChild(otherBtn);
+      }
+
+      function renderPetTabs() {
+        el.petTabs.replaceChildren();
+        const pets = state.payload?.pets || [];
+        if (pets.length <= 1) {
+          el.petTabs.hidden = true;
+          return;
+        }
+        el.petTabs.hidden = false;
+        const activePet = getCurrentPet();
+
+        pets.forEach((pet) => {
+          const doneMap = getTaskDoneMap(pet.petId);
+          const total = (pet.tasks || []).length;
+          const doneCount = (pet.tasks || []).filter((t) => doneMap.has(t.taskId)).length;
+
+          const tab = document.createElement("button");
+          tab.type = "button";
+          tab.role = "tab";
+          const isSelected = activePet && activePet.petId === pet.petId;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          tab.className = "pet-tab" + (isSelected ? " active" : "");
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = pet.name || "Pet";
+          const badge = document.createElement("span");
+          badge.className = "pet-tab-count";
+          badge.textContent = `${doneCount}/${total}`;
+
+          tab.append(nameSpan, badge);
+          tab.addEventListener("click", () => {
+            state.selectedPetId = pet.petId;
+            renderAll();
+          });
+          el.petTabs.appendChild(tab);
+        });
+      }
+
+      function renderPetHero(pet) {
+        el.petHeroCard.replaceChildren();
+        if (!pet) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No pet schedule has been shared on this link yet.";
+          el.petHeroCard.appendChild(empty);
+          return;
+        }
+
+        const tasks = pet.tasks || [];
+        const doneMap = getTaskDoneMap(pet.petId);
+        const doneCount = tasks.filter((t) => doneMap.has(t.taskId)).length;
+        const total = tasks.length;
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        const hero = document.createElement("div");
+        hero.className = "pet-hero";
+
+        const avatar = document.createElement("div");
+        avatar.className = "pet-avatar";
+        avatar.textContent = (pet.name || "P").trim().charAt(0).toUpperCase();
+
+        const meta = document.createElement("div");
+        meta.className = "pet-meta";
+
+        const nameRow = document.createElement("div");
+        nameRow.className = "pet-name-row";
+        const h2 = document.createElement("h2");
+        h2.className = "pet-name";
+        h2.textContent = pet.name || "Pet";
+        nameRow.appendChild(h2);
+
+        if (pet.species) {
+          const sp = document.createElement("span");
+          sp.className = "species-pill";
+          sp.textContent = pet.species;
+          nameRow.appendChild(sp);
+        }
+
+        const details = document.createElement("div");
+        details.className = "pet-details";
+        details.textContent = [pet.breed, pet.ageText].filter(Boolean).join(" • ") || "Daily care profile";
+
+        meta.append(nameRow, details);
+
+        // Progress Ring
+        const ringWrap = document.createElement("div");
+        ringWrap.className = "progress-ring-wrap";
+        const r = 24;
+        const c = 2 * Math.PI * r;
+        const offset = c * (1 - pct / 100);
+        ringWrap.innerHTML = `
+          <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="30" cy="30" r="${r}" stroke="var(--surface-soft)" stroke-width="6" fill="none" />
+            <circle cx="30" cy="30" r="${r}" stroke="var(--sage)" stroke-width="6" fill="none"
+              stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" />
+          </svg>
+        `;
+        const pctEl = document.createElement("div");
+        pctEl.className = "progress-ring-label";
+        pctEl.textContent = `${pct}%`;
+        ringWrap.appendChild(pctEl);
+
+        hero.append(avatar, meta, ringWrap);
+        el.petHeroCard.appendChild(hero);
+
+        if (pet.allergies && pet.allergies.trim()) {
+          const alertBox = document.createElement("div");
+          alertBox.className = "allergy-box";
+          const warnIcon = document.createElement("span");
+          warnIcon.textContent = "⚠️";
+          const warnText = document.createElement("span");
+          warnText.textContent = `Allergies / Avoid: ${pet.allergies.trim()}`;
+          alertBox.append(warnIcon, warnText);
+          el.petHeroCard.appendChild(alertBox);
+        }
+
+        if (pet.careNotes && pet.careNotes.trim()) {
+          const noteBox = document.createElement("div");
+          noteBox.className = "care-note-box";
+          const noteIcon = document.createElement("span");
+          noteIcon.textContent = "📌";
+          const noteText = document.createElement("span");
+          noteText.textContent = pet.careNotes.trim();
+          noteBox.append(noteIcon, noteText);
+          el.petHeroCard.appendChild(noteBox);
+        }
+
+        if ((pet.vetClinicName && pet.vetClinicName.trim()) || (pet.vetPhone && pet.vetPhone.trim())) {
+          const vetStrip = document.createElement("div");
+          vetStrip.className = "vet-strip";
+          const vetInfo = document.createElement("div");
+          vetInfo.className = "vet-info";
+          const strong = document.createElement("strong");
+          strong.textContent = "Emergency Vet: ";
+          const span = document.createElement("span");
+          span.textContent = pet.vetClinicName || "Veterinary Clinic";
+          vetInfo.append(strong, span);
+          vetStrip.appendChild(vetInfo);
+
+          const cleanPhone = sanitizePhone(pet.vetPhone);
+          if (cleanPhone) {
+            const callLink = document.createElement("a");
+            callLink.className = "vet-call-btn";
+            callLink.href = `tel:${cleanPhone}`;
+            callLink.textContent = `📞 Call ${pet.vetPhone.trim()}`;
+            vetStrip.appendChild(callLink);
+          }
+          el.petHeroCard.appendChild(vetStrip);
+        }
+      }
+
+      function renderTasks(pet) {
+        el.taskList.replaceChildren();
+        el.checklistDateLabel.textContent = new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "short",
+          day: "numeric"
+        });
+
+        if (!pet || !(pet.tasks || []).length) {
+          el.checklistSummaryBadge.textContent = "0 / 0 done";
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No scheduled checklist tasks for today. You can still log extra care below.";
+          el.taskList.appendChild(empty);
+          return;
+        }
+
+        const doneMap = getTaskDoneMap(pet.petId);
+        const doneCount = pet.tasks.filter((t) => doneMap.has(t.taskId)).length;
+        el.checklistSummaryBadge.textContent = `${doneCount} / ${pet.tasks.length} done`;
+
+        pet.tasks.forEach((task) => {
+          const doneEvent = doneMap.get(task.taskId);
+          const item = document.createElement("div");
+          item.className = "task-item" + (doneEvent ? " done" : "");
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "task-check-btn";
+          checkBtn.setAttribute("aria-label", doneEvent ? `Undo ${task.title}` : `Mark ${task.title} done`);
+          checkBtn.textContent = doneEvent ? "✓" : "";
+          checkBtn.addEventListener("click", () => {
+            if (doneEvent) {
+              submitCareEvent({
+                petId: pet.petId,
+                taskId: task.taskId,
+                type: task.type || "CARE",
+                title: task.title,
+                note: "",
+                action: "UNDO"
+              });
+            } else {
+              submitCareEvent({
+                petId: pet.petId,
+                taskId: task.taskId,
+                type: task.type || "CARE",
+                title: task.title,
+                note: "",
+                action: "DONE"
+              });
+            }
+          });
+
+          const body = document.createElement("div");
+          body.className = "task-body";
+
+          const topRow = document.createElement("div");
+          topRow.className = "task-top-row";
+
+          const title = document.createElement("span");
+          title.className = "task-title";
+          title.textContent = task.title;
+          topRow.appendChild(title);
+
+          if (task.scheduleLabel) {
+            const schedBadge = document.createElement("span");
+            schedBadge.className = "task-badge" + (task.type === "MEDICATION" ? " med" : "");
+            schedBadge.textContent = task.scheduleLabel;
+            topRow.appendChild(schedBadge);
+          }
+
+          if (task.isDueSoon && !doneEvent) {
+            const dueBadge = document.createElement("span");
+            dueBadge.className = "task-badge due";
+            dueBadge.textContent = "Due Soon";
+            topRow.appendChild(dueBadge);
+          }
+
+          body.appendChild(topRow);
+
+          if (task.instruction) {
+            const desc = document.createElement("div");
+            desc.className = "task-desc";
+            desc.textContent = task.instruction;
+            body.appendChild(desc);
+          }
+
+          if (doneEvent) {
+            const meta = document.createElement("div");
+            meta.className = "task-done-meta";
+            const noteSuffix = doneEvent.note ? ` • "${doneEvent.note}"` : "";
+            meta.textContent = `Completed by ${doneEvent.caregiverName || "Family"} at ${formatTime(doneEvent.timestampMillis)}${noteSuffix}`;
+            body.appendChild(meta);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "task-actions";
+          if (!doneEvent) {
+            const noteBtn = document.createElement("button");
+            noteBtn.type = "button";
+            noteBtn.className = "btn-pill";
+            noteBtn.textContent = "+ Note";
+            noteBtn.addEventListener("click", () => openNoteModal({
+              mode: "TASK",
+              petId: pet.petId,
+              taskId: task.taskId,
+              type: task.type || "CARE",
+              title: task.title,
+              presets: TASK_PRESETS[task.type] || TASK_PRESETS.CARE
+            }));
+            actions.appendChild(noteBtn);
+          } else {
+            const undoBtn = document.createElement("button");
+            undoBtn.type = "button";
+            undoBtn.className = "btn-pill";
+            undoBtn.textContent = "Undo";
+            undoBtn.addEventListener("click", () => {
+              submitCareEvent({
+                petId: pet.petId,
+                taskId: task.taskId,
+                type: task.type || "CARE",
+                title: task.title,
+                note: "",
+                action: "UNDO"
+              });
+            });
+            actions.appendChild(undoBtn);
+          }
+
+          item.append(checkBtn, body, actions);
+          el.taskList.appendChild(item);
+        });
+      }
+
+      function renderActivity(pet) {
+        el.activityList.replaceChildren();
+        if (!pet) return;
+        const events = getEffectiveEvents(pet.petId).filter((e) => e.action !== "UNDO");
+        if (!events.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No family check-ins logged today yet.";
+          el.activityList.appendChild(empty);
+          return;
+        }
+
+        events.slice(0, 12).forEach((ev) => {
+          const row = document.createElement("div");
+          row.className = "activity-row";
+
+          const time = document.createElement("div");
+          time.className = "activity-time";
+          time.textContent = formatTime(ev.timestampMillis || Date.now());
+
+          const content = document.createElement("div");
+          content.className = "activity-content";
+
+          const title = document.createElement("div");
+          title.className = "activity-title";
+          title.textContent = `${ev.title || ev.type} — ${ev.caregiverName || "Family"}`;
+          content.appendChild(title);
+
+          if (ev.note) {
+            const note = document.createElement("div");
+            note.className = "activity-note";
+            note.textContent = ev.note;
+            content.appendChild(note);
+          }
+
+          row.append(time, content);
+          el.activityList.appendChild(row);
+        });
+      }
+
+      function renderAll() {
+        const pet = getCurrentPet();
+        if (pet && !state.selectedPetId) {
+          state.selectedPetId = pet.petId;
+        }
+        renderCaregivers();
+        renderPetTabs();
+        renderPetHero(pet);
+        renderTasks(pet);
+        renderActivity(pet);
+      }
+
+      function openNoteModal(config) {
+        state.pendingModal = config;
+        el.noteModalTitle.textContent = config.title;
+        el.noteModalSub.textContent = `Logged by ${state.caregiver}`;
+        el.noteInput.value = "";
+        el.presetNotes.replaceChildren();
+
+        (config.presets || []).forEach((preset) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          chip.textContent = preset;
+          chip.addEventListener("click", () => {
+            el.noteInput.value = preset;
+          });
+          el.presetNotes.appendChild(chip);
+        });
+
+        el.noteModal.classList.add("open");
+        setTimeout(() => el.noteInput.focus(), 50);
+      }
+
+      function closeNoteModal() {
+        state.pendingModal = null;
+        el.noteModal.classList.remove("open");
+      }
+
+      function saveDemoEvents(events) {
+        try {
+          localStorage.setItem(STORAGE_DEMO_EVENTS_KEY, JSON.stringify(events));
+        } catch (_) {}
+      }
+
+      function loadDemoPayload() {
+        const demo = buildDemoPayload();
+        try {
+          const saved = localStorage.getItem(STORAGE_DEMO_EVENTS_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) demo.events = parsed;
+          }
+        } catch (_) {}
+        return demo;
+      }
+
+      async function fetchChecklist(showSuccessToast = false) {
+        if (!state.token) {
+          state.isDemo = true;
+          state.payload = loadDemoPayload();
+          el.demoBanner.hidden = false;
+          el.liveDot.classList.add("demo");
+          el.syncStatusText.textContent = "Preview Demo Mode";
+          renderAll();
+          if (showSuccessToast) showToast("success", "Refreshed", "Demo checklist is up to date.");
+          return;
+        }
+
+        el.refreshBtn.classList.add("spinning");
+        el.syncStatusText.textContent = "Syncing…";
+        try {
+          const res = await fetch(`${API_BASE}${encodeURIComponent(state.token)}`, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          state.isDemo = false;
+          state.payload = data;
+          el.demoBanner.hidden = true;
+          el.liveDot.classList.remove("demo");
+          el.syncStatusText.textContent = `Synced • ${formatTime(data.updatedAtMillis || Date.now())}`;
+          renderAll();
+          if (showSuccessToast) showToast("success", "Checklist synced", "Latest family updates loaded.");
+        } catch (err) {
+          el.syncStatusText.textContent = "Offline / Retry";
+          if (!state.payload) {
+            state.isDemo = true;
+            state.payload = loadDemoPayload();
+            el.demoBanner.hidden = false;
+            el.liveDot.classList.add("demo");
+            renderAll();
+          }
+          showToast("error", "Could not sync", "Showing last loaded checklist. Check connection and retry.");
+        } finally {
+          el.refreshBtn.classList.remove("spinning");
+        }
+      }
+
+      async function submitCareEvent({ petId, taskId, type, title, note, action }) {
+        const event = {
+          eventId: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          petId,
+          taskId: taskId || "",
+          type,
+          title,
+          caregiverName: state.caregiver,
+          note: (note || "").trim(),
+          timestampMillis: Date.now(),
+          action: action || "DONE"
+        };
+
+        // Optimistic update
+        const previousEvents = Array.isArray(state.payload?.events) ? [...state.payload.events] : [];
+        state.payload.events = [event, ...previousEvents];
+        renderAll();
+
+        if (state.isDemo || !state.token) {
+          saveDemoEvents(state.payload.events);
+          if (action === "UNDO") {
+            showToast("success", "Undone", `${title} marked as pending again.`);
+          } else {
+            showToast("success", `${title} saved`, `Logged by ${state.caregiver}`);
+          }
+          return;
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}${encodeURIComponent(state.token)}/check`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(event)
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const updated = await res.json().catch(() => null);
+          if (updated && Array.isArray(updated.events)) {
+            state.payload.events = updated.events;
+            state.payload.updatedAtMillis = updated.updatedAtMillis || Date.now();
+            renderAll();
+          }
+          el.syncStatusText.textContent = `Synced • ${formatTime(Date.now())}`;
+          if (action === "UNDO") {
+            showToast("success", "Undone", `${title} reverted.`);
+          } else {
+            showToast("success", "Sent to PawVault", `${title} logged by ${state.caregiver}.`);
+          }
+        } catch (err) {
+          state.payload.events = previousEvents;
+          renderAll();
+          showToast("error", "Sync failed", "Could not send check-in. Please check your internet connection.");
+        }
+      }
+
+      // Event Listeners
+      el.toastCloseBtn.addEventListener("click", () => el.toastHost.classList.remove("visible"));
+      el.themeBtn.addEventListener("click", toggleTheme);
+      el.refreshBtn.addEventListener("click", () => fetchChecklist(true));
+
+      el.resetDemoBtn.addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_DEMO_EVENTS_KEY); } catch (_) {}
+        state.payload = buildDemoPayload();
+        renderAll();
+        showToast("success", "Demo reset", "Sample family checklist restored.");
+      });
+
+      el.saveCaregiverBtn.addEventListener("click", () => {
+        const val = el.customCaregiverInput.value.trim();
+        if (!val) return;
+        saveCaregiver(val);
+        el.customCaregiverRow.hidden = true;
+        renderCaregivers();
+        showToast("success", "Caregiver updated", `Checking in as ${state.caregiver}`);
+      });
+
+      el.customCaregiverInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          el.saveCaregiverBtn.click();
+        }
+      });
+
+      document.querySelectorAll(".quick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pet = getCurrentPet();
+          if (!pet) return;
+          const kind = btn.getAttribute("data-quick");
+          const meta = QUICK_META[kind] || QUICK_META.NOTE;
+          openNoteModal({
+            mode: "QUICK",
+            petId: pet.petId,
+            taskId: "",
+            type: kind,
+            title: meta.title,
+            presets: meta.presets
+          });
+        });
+      });
+
+      el.noteCancelBtn.addEventListener("click", closeNoteModal);
+      el.noteModal.addEventListener("click", (e) => {
+        if (e.target === el.noteModal) closeNoteModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && el.noteModal.classList.contains("open")) {
+          closeNoteModal();
+        }
+      });
+
+      el.noteInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && el.noteModal.classList.contains("open")) {
+          e.preventDefault();
+          el.noteSaveBtn.click();
+        }
+      });
+
+      el.noteSaveBtn.addEventListener("click", () => {
+        const cfg = state.pendingModal;
+        if (!cfg) return;
+        const noteText = el.noteInput.value.trim();
+        closeNoteModal();
+        submitCareEvent({
+          petId: cfg.petId,
+          taskId: cfg.taskId,
+          type: cfg.type,
+          title: cfg.title,
+          note: noteText,
+          action: "DONE"
+        });
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.token) {
+          fetchChecklist(false);
+        }
+      });
+
+      setInterval(() => {
+        if (document.visibilityState === "visible" && state.token) {
+          fetchChecklist(false);
+        }
+      }, 30000);
+
+      initTheme();
+      fetchChecklist(false);
+    })();
+  </script>
+</body>
+</html>
