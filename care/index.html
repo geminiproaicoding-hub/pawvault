@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1B6B5A" />
+  <meta id="metaThemeColor" name="theme-color" content="#1B6B5A" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%231B6B5A'/%3E%3Cpath d='M12 4L6 6.6V11.3C6 15.4 8.6 19.1 12 20.3C15.4 19.1 18 15.4 18 11.3V6.6L12 4Z' stroke='%23fff' stroke-width='1.7'/%3E%3Ccircle cx='12' cy='12.8' r='2.3' fill='%23A2F2DC'/%3E%3C/svg%3E" />
   <title>PawVault Family Care Checklist</title>
   <style>
     :root {
@@ -13,7 +14,7 @@
       --surface-soft: #EEF4F0;
       --surface-elevated: #FFFFFF;
       --border: #D4DFD8;
-      --border-subtle: rgba(27, 107, 90, 0.14);
+      --border-subtle: rgba(27, 107, 90, 0.16);
 
       --sage: #1B6B5A;
       --sage-dark: #134E42;
@@ -33,7 +34,7 @@
       --text-faint: #7C8B85;
 
       --shadow-sm: 0 2px 8px rgba(17, 46, 39, 0.05);
-      --shadow-md: 0 8px 24px rgba(17, 46, 39, 0.08);
+      --shadow-md: 0 8px 24px rgba(17, 46, 39, 0.09);
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -46,7 +47,7 @@
       --surface-soft: #212A26;
       --surface-elevated: #1D2521;
       --border: #2B3630;
-      --border-subtle: rgba(134, 214, 193, 0.18);
+      --border-subtle: rgba(134, 214, 193, 0.2);
 
       --sage: #86D6C1;
       --sage-dark: #A2F2DC;
@@ -66,7 +67,7 @@
       --text-faint: #7E8E87;
 
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
     }
 
     * {
@@ -87,6 +88,14 @@
     button, input, textarea {
       font: inherit;
       color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
     }
 
     .app-shell {
@@ -142,6 +151,7 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      font-weight: 800;
       background: var(--sage-soft);
       color: var(--sage);
     }
@@ -169,7 +179,7 @@
     .toast-close {
       background: transparent;
       border: none;
-      padding: 6px;
+      padding: 6px 8px;
       cursor: pointer;
       color: var(--text-muted);
       border-radius: 999px;
@@ -207,6 +217,9 @@
       font-size: 1.04rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
@@ -224,11 +237,17 @@
       border-radius: 999px;
       background: #1D9A78;
       box-shadow: 0 0 0 3px rgba(29, 154, 120, 0.18);
+      flex-shrink: 0;
     }
 
-    .live-dot.demo {
+    .live-dot.warn {
       background: var(--terra);
       box-shadow: 0 0 0 3px rgba(200, 90, 40, 0.18);
+    }
+
+    .live-dot.err {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.18);
     }
 
     .topbar-actions {
@@ -267,33 +286,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Demo Notice Banner */
-    .demo-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--terra-soft);
-      color: var(--terra-on-soft);
-      border: 1px solid rgba(200, 90, 40, 0.28);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .demo-banner button {
-      border: 1px solid currentColor;
-      background: transparent;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
     /* Card Surface */
     .card {
       background: var(--surface);
@@ -323,6 +315,59 @@
       font-size: 0.77rem;
       color: var(--text-muted);
       font-weight: 500;
+    }
+
+    /* Status / Empty Screen */
+    .state-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .state-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      color: var(--sage);
+    }
+
+    .state-icon.warn {
+      background: var(--terra-soft);
+      color: var(--terra);
+    }
+
+    .state-icon.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .state-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .state-desc {
+      margin: 0 auto 16px;
+      max-width: 440px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface-soft) 25%, var(--border) 50%, var(--surface-soft) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s ease-in-out infinite;
+      border-radius: 12px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     /* Caregiver Selector */
@@ -375,7 +420,6 @@
       border: 1px solid var(--border);
       background: var(--bg);
       font-size: 0.88rem;
-      outline: none;
       transition: border-color 0.15s ease;
     }
 
@@ -593,18 +637,24 @@
     }
 
     .task-check-btn {
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-      margin-top: 2px;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      margin-top: 1px;
       border-radius: 10px;
       border: 2px solid var(--sage);
       background: transparent;
       display: grid;
       place-items: center;
       cursor: pointer;
+      font-weight: 800;
       color: #FFFFFF;
       transition: all 0.15s ease;
+    }
+
+    .task-check-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
     }
 
     .task-item.done .task-check-btn {
@@ -670,10 +720,6 @@
       font-size: 0.77rem;
       font-weight: 600;
       color: var(--sage);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
 
     .task-actions {
@@ -688,9 +734,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       border-radius: 999px;
-      padding: 7px 12px;
-      min-height: 34px;
-      font-size: 0.77rem;
+      padding: 7px 13px;
+      min-height: 36px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -699,6 +745,11 @@
 
     .btn-pill:hover {
       border-color: var(--sage);
+    }
+
+    .btn-pill:disabled {
+      opacity: 0.55;
+      cursor: wait;
     }
 
     .btn-pill.primary {
@@ -775,7 +826,7 @@
       font-weight: 700;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
-      min-width: 62px;
+      min-width: 64px;
       padding-top: 2px;
     }
 
@@ -793,11 +844,12 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
+      word-break: break-word;
     }
 
     .empty-state {
       text-align: center;
-      padding: 20px 12px;
+      padding: 18px 12px;
       color: var(--text-muted);
       font-size: 0.84rem;
     }
@@ -860,6 +912,13 @@
       color: var(--text-faint);
       margin-top: 16px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -887,7 +946,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>PawVault Family Care</h1>
+          <h1 id="householdTitleEl">PawVault Family Care</h1>
           <div class="brand-sub">
             <span id="liveDot" class="live-dot"></span>
             <span id="syncStatusText">Connecting…</span>
@@ -897,7 +956,7 @@
 
       <div class="topbar-actions">
         <button id="refreshBtn" class="icon-btn" type="button" title="Refresh checklist" aria-label="Refresh checklist">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
             <path d="M3 3v5h5"/>
             <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
@@ -905,83 +964,95 @@
           </svg>
         </button>
         <button id="themeBtn" class="icon-btn" type="button" title="Toggle light or dark theme" aria-label="Toggle theme">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
         </button>
       </div>
     </header>
 
-    <div id="demoBanner" class="demo-banner" hidden>
-      <span>Preview Mode — Interactive sample data (saves locally in your browser).</span>
-      <button id="resetDemoBtn" type="button">Reset Demo</button>
+    <!-- Loading Skeleton -->
+    <section id="loadingSection" class="card" aria-label="Loading checklist" hidden>
+      <div class="skeleton" style="height: 22px; width: 48%; margin-bottom: 12px;"></div>
+      <div class="skeleton" style="height: 64px; width: 100%; margin-bottom: 12px;"></div>
+      <div class="skeleton" style="height: 54px; width: 100%; margin-bottom: 8px;"></div>
+      <div class="skeleton" style="height: 54px; width: 100%;"></div>
+    </section>
+
+    <!-- Missing / Expired / Error State -->
+    <section id="statusSection" class="card state-card" aria-live="polite" hidden>
+      <div id="statusIconBox" class="state-icon" aria-hidden="true"></div>
+      <h2 id="statusTitle" class="state-title"></h2>
+      <p id="statusDesc" class="state-desc"></p>
+      <button id="statusRetryBtn" class="btn-pill primary" type="button" hidden>Retry Sync</button>
+    </section>
+
+    <!-- Main Checklist Content -->
+    <div id="mainContent" hidden>
+      <section class="card" aria-label="Caregiver selector">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Who is checking in?</h2>
+            <div class="section-subtitle">Your name is attached to each update so nobody double-feeds.</div>
+          </div>
+        </div>
+        <div id="caregiverChips" class="caregiver-chips"></div>
+        <div id="customCaregiverRow" class="custom-caregiver-row" hidden>
+          <input id="customCaregiverInput" class="input-field" type="text" maxlength="32" aria-label="Custom caregiver name" placeholder="Enter your name (e.g. Grandma, Alex)" />
+          <button id="saveCaregiverBtn" class="btn-pill primary" type="button">Save</button>
+        </div>
+      </section>
+
+      <div id="petTabs" class="pet-tabs" role="tablist" aria-label="Pets"></div>
+
+      <section id="petHeroCard" class="card" aria-label="Pet summary"></section>
+
+      <section class="card" aria-label="Today's care checklist">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Today's Care Checklist</h2>
+            <div id="checklistDateLabel" class="section-subtitle"></div>
+          </div>
+          <span id="checklistSummaryBadge" class="species-pill">0 / 0 done</span>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="card" aria-label="Quick care log">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Quick Extra Log</h2>
+            <div class="section-subtitle">Log an unscheduled meal, water refill, potty check, or note.</div>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn" type="button" data-quick="MEAL">
+            <span aria-hidden="true">🍽️</span>
+            <span>Extra Meal</span>
+          </button>
+          <button class="quick-btn" type="button" data-quick="DRINK">
+            <span aria-hidden="true">💧</span>
+            <span>Fresh Water</span>
+          </button>
+          <button class="quick-btn" type="button" data-quick="HYGIENE">
+            <span aria-hidden="true">🐾</span>
+            <span>Potty / Litter</span>
+          </button>
+          <button class="quick-btn" type="button" data-quick="NOTE">
+            <span aria-hidden="true">📝</span>
+            <span>Care Note</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Today's family activity">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Today's Family Activity</h2>
+            <div class="section-subtitle">Recent check-ins synced for this household today</div>
+          </div>
+        </div>
+        <div id="activityList" class="activity-list"></div>
+      </section>
     </div>
-
-    <section class="card" aria-label="Caregiver selector">
-      <div class="card-header">
-        <div>
-          <h2 class="section-title">Who is checking in?</h2>
-          <div class="section-subtitle">Your name is attached to each update so nobody double-feeds.</div>
-        </div>
-      </div>
-      <div id="caregiverChips" class="caregiver-chips"></div>
-      <div id="customCaregiverRow" class="custom-caregiver-row" hidden>
-        <input id="customCaregiverInput" class="input-field" type="text" maxlength="32" aria-label="Custom caregiver name" placeholder="Enter your name (e.g. Grandma, Alex)" />
-        <button id="saveCaregiverBtn" class="btn-pill primary" type="button">Save</button>
-      </div>
-    </section>
-
-    <div id="petTabs" class="pet-tabs" role="tablist" aria-label="Pets"></div>
-
-    <section id="petHeroCard" class="card" aria-label="Pet summary"></section>
-
-    <section class="card" aria-label="Today's care checklist">
-      <div class="card-header">
-        <div>
-          <h2 class="section-title">Today's Care Checklist</h2>
-          <div id="checklistDateLabel" class="section-subtitle"></div>
-        </div>
-        <span id="checklistSummaryBadge" class="species-pill">0 / 0 done</span>
-      </div>
-      <div id="taskList" class="task-list"></div>
-    </section>
-
-    <section class="card" aria-label="Quick care log">
-      <div class="card-header">
-        <div>
-          <h2 class="section-title">Quick Extra Log</h2>
-          <div class="section-subtitle">Log an unscheduled meal, water refill, potty check, or note.</div>
-        </div>
-      </div>
-      <div class="quick-grid">
-        <button class="quick-btn" type="button" data-quick="MEAL">
-          <span>🍽️</span>
-          <span>Extra Meal</span>
-        </button>
-        <button class="quick-btn" type="button" data-quick="DRINK">
-          <span>💧</span>
-          <span>Fresh Water</span>
-        </button>
-        <button class="quick-btn" type="button" data-quick="HYGIENE">
-          <span>🐾</span>
-          <span>Potty / Litter</span>
-        </button>
-        <button class="quick-btn" type="button" data-quick="NOTE">
-          <span>📝</span>
-          <span>Care Note</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="card" aria-label="Today's family activity">
-      <div class="card-header">
-        <div>
-          <h2 class="section-title">Today's Family Activity</h2>
-          <div class="section-subtitle">Recent check-ins synced for this household</div>
-        </div>
-      </div>
-      <div id="activityList" class="activity-list"></div>
-    </section>
 
     <p class="footer-note">
       PawVault Family Care Checklist • Private household link • No app install or account required
@@ -1007,10 +1078,13 @@
       "use strict";
 
       const API_BASE = "https://pawvault-relay.pawvault.workers.dev/care/";
+      const TOKEN_REGEX = /^[A-Za-z0-9_-]{12,64}$/;
       const STORAGE_CAREGIVER_KEY = "pawvault_care_caregiver_v1";
       const STORAGE_THEME_KEY = "pawvault_care_theme_v1";
-      const STORAGE_DEMO_EVENTS_KEY = "pawvault_care_demo_events_v1";
+      const STORAGE_CACHE_PREFIX = "pawvault_care_cache_v1_";
       const PRESET_CAREGIVERS = ["Mom", "Dad", "Partner", "Pet Sitter"];
+      const REQUEST_TIMEOUT_MS = 12000;
+      const POLL_INTERVAL_MS = 30000;
 
       const QUICK_META = {
         MEAL: { title: "Extra Meal / Snack", presets: ["Ate all", "Ate half", "Refilled kibble"] },
@@ -1027,149 +1101,39 @@
         CARE: ["Completed smoothly", "Rescheduled slightly"]
       };
 
-      function buildDemoPayload() {
-        const now = Date.now();
-        return {
-          householdTitle: "PawVault Family Care",
-          updatedAtMillis: now,
-          pets: [
-            {
-              petId: "pet-mochi",
-              name: "Mochi",
-              species: "Cat",
-              breed: "Domestic Shorthair",
-              ageText: "2 yrs 4 mos",
-              allergies: "Chicken protein, dairy",
-              careNotes: "Keep fresh water near window. Split wet food into small portions.",
-              vetClinicName: "GreenPaws Vet Clinic",
-              vetPhone: "+1 555 014 8820",
-              tasks: [
-                {
-                  taskId: "mochi-meal-am",
-                  type: "MEAL",
-                  title: "Morning Meal",
-                  scheduleLabel: "07:30 AM",
-                  instruction: "45g salmon kibble + 1 spoon wet food"
-                },
-                {
-                  taskId: "mochi-water",
-                  type: "DRINK",
-                  title: "Fresh Water Bowl",
-                  scheduleLabel: "09:00 AM",
-                  instruction: "Rinse fountain and refill filtered water"
-                },
-                {
-                  taskId: "mochi-med-pm",
-                  type: "MEDICATION",
-                  title: "Probiotic & Hairball Gel",
-                  scheduleLabel: "06:30 PM",
-                  instruction: "1 chewable treat with dinner",
-                  isDueSoon: true
-                },
-                {
-                  taskId: "mochi-meal-pm",
-                  type: "MEAL",
-                  title: "Evening Meal",
-                  scheduleLabel: "07:00 PM",
-                  instruction: "45g salmon kibble"
-                }
-              ]
-            },
-            {
-              petId: "pet-biscuit",
-              name: "Biscuit",
-              species: "Dog",
-              breed: "Golden Retriever",
-              ageText: "4 yrs 1 mo",
-              allergies: "",
-              careNotes: "Gentle walk after rain; wipe paws by the front door.",
-              vetClinicName: "GreenPaws Vet Clinic",
-              vetPhone: "+1 555 014 8820",
-              tasks: [
-                {
-                  taskId: "biscuit-meal-am",
-                  type: "MEAL",
-                  title: "Breakfast",
-                  scheduleLabel: "08:00 AM",
-                  instruction: "1.5 cups lamb & rice kibble"
-                },
-                {
-                  taskId: "biscuit-walk-pm",
-                  type: "HYGIENE",
-                  title: "Afternoon Walk & Potty",
-                  scheduleLabel: "04:30 PM",
-                  instruction: "20 min neighborhood loop"
-                },
-                {
-                  taskId: "biscuit-meal-pm",
-                  type: "MEAL",
-                  title: "Dinner",
-                  scheduleLabel: "06:30 PM",
-                  instruction: "1.5 cups + joint supplement"
-                }
-              ]
-            }
-          ],
-          events: [
-            {
-              eventId: "demo-1",
-              petId: "pet-mochi",
-              taskId: "mochi-meal-am",
-              type: "MEAL",
-              title: "Morning Meal",
-              caregiverName: "Mom",
-              note: "Ate all",
-              timestampMillis: now - 3 * 3600 * 1000,
-              action: "DONE"
-            },
-            {
-              eventId: "demo-2",
-              petId: "pet-mochi",
-              taskId: "mochi-water",
-              type: "DRINK",
-              title: "Fresh Water Bowl",
-              caregiverName: "Dad",
-              note: "Refilled filtered water",
-              timestampMillis: now - 95 * 60 * 1000,
-              action: "DONE"
-            },
-            {
-              eventId: "demo-3",
-              petId: "pet-biscuit",
-              taskId: "biscuit-meal-am",
-              type: "MEAL",
-              title: "Breakfast",
-              caregiverName: "Mom",
-              note: "Ate eagerly",
-              timestampMillis: now - 2 * 3600 * 1000,
-              action: "DONE"
-            }
-          ]
-        };
-      }
-
       const state = {
         token: extractShareToken(),
-        isDemo: false,
         payload: null,
         selectedPetId: null,
         caregiver: loadCaregiver(),
-        isLoading: false,
-        pendingModal: null
+        isFetching: false,
+        inFlightMutations: 0,
+        pendingTaskKeys: new Set(),
+        linkRevoked: false,
+        pendingModal: null,
+        lastFocusedEl: null
       };
 
       const el = {
+        metaThemeColor: document.getElementById("metaThemeColor"),
         toastHost: document.getElementById("toastHost"),
         toastBanner: document.getElementById("toastBanner"),
         toastTitle: document.getElementById("toastTitle"),
         toastMsg: document.getElementById("toastMsg"),
         toastCloseBtn: document.getElementById("toastCloseBtn"),
+        householdTitleEl: document.getElementById("householdTitleEl"),
         liveDot: document.getElementById("liveDot"),
         syncStatusText: document.getElementById("syncStatusText"),
         refreshBtn: document.getElementById("refreshBtn"),
         themeBtn: document.getElementById("themeBtn"),
-        demoBanner: document.getElementById("demoBanner"),
-        resetDemoBtn: document.getElementById("resetDemoBtn"),
+        themeIcon: document.getElementById("themeIcon"),
+        loadingSection: document.getElementById("loadingSection"),
+        statusSection: document.getElementById("statusSection"),
+        statusIconBox: document.getElementById("statusIconBox"),
+        statusTitle: document.getElementById("statusTitle"),
+        statusDesc: document.getElementById("statusDesc"),
+        statusRetryBtn: document.getElementById("statusRetryBtn"),
+        mainContent: document.getElementById("mainContent"),
         caregiverChips: document.getElementById("caregiverChips"),
         customCaregiverRow: document.getElementById("customCaregiverRow"),
         customCaregiverInput: document.getElementById("customCaregiverInput"),
@@ -1193,17 +1157,16 @@
 
       function extractShareToken() {
         const params = new URLSearchParams(window.location.search);
-        if (params.get("demo") === "1") return "";
         const qToken = (params.get("token") || "").trim();
-        if (qToken) return qToken;
-        const match = window.location.pathname.match(/\/care\/([A-Za-z0-9_-]{8,64})\/?$/);
+        if (TOKEN_REGEX.test(qToken)) return qToken;
+        const match = window.location.pathname.match(/\/care\/([A-Za-z0-9_-]{12,64})\/?$/);
         return match ? match[1] : "";
       }
 
       function loadCaregiver() {
         try {
           const saved = localStorage.getItem(STORAGE_CAREGIVER_KEY);
-          if (saved && saved.trim()) return saved.trim();
+          if (saved && saved.trim()) return saved.trim().slice(0, 32);
         } catch (_) {}
         return "Mom";
       }
@@ -1216,19 +1179,57 @@
         } catch (_) {}
       }
 
+      function readCachedPayload(token) {
+        if (!token) return null;
+        try {
+          const raw = localStorage.getItem(STORAGE_CACHE_PREFIX + token);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && Array.isArray(parsed.pets) ? parsed : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCachedPayload(token, payload) {
+        if (!token || !payload) return;
+        try {
+          localStorage.setItem(STORAGE_CACHE_PREFIX + token, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      function clearCachedPayload(token) {
+        if (!token) return;
+        try {
+          localStorage.removeItem(STORAGE_CACHE_PREFIX + token);
+        } catch (_) {}
+      }
+
+      function applyThemeUi(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.metaThemeColor.setAttribute("content", theme === "dark" ? "#101412" : "#1B6B5A");
+        el.themeIcon.innerHTML = theme === "dark"
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      }
+
       function initTheme() {
         let saved = null;
         try { saved = localStorage.getItem(STORAGE_THEME_KEY); } catch (_) {}
         const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const theme = saved || (prefersDark ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
+        applyThemeUi(saved || (prefersDark ? "dark" : "light"));
       }
 
       function toggleTheme() {
         const current = document.documentElement.getAttribute("data-theme") || "light";
         const next = current === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
+        applyThemeUi(next);
         try { localStorage.setItem(STORAGE_THEME_KEY, next); } catch (_) {}
+      }
+
+      function setLiveIndicator(mode, label) {
+        el.liveDot.className = "live-dot" + (mode === "warn" ? " warn" : mode === "err" ? " err" : "");
+        el.syncStatusText.textContent = label;
       }
 
       function showToast(tone, title, msg) {
@@ -1250,17 +1251,28 @@
         });
       }
 
+      function isSameLocalDay(tsMillis, refDate) {
+        if (!tsMillis || tsMillis <= 0) return false;
+        const d = new Date(tsMillis);
+        return d.getFullYear() === refDate.getFullYear() &&
+          d.getMonth() === refDate.getMonth() &&
+          d.getDate() === refDate.getDate();
+      }
+
       function sanitizePhone(phone) {
         return (phone || "").replace(/[^\d+]/g, "");
       }
 
-      function getEffectiveEvents(petId) {
+      function getTodayEvents(petId) {
         const raw = Array.isArray(state.payload?.events) ? state.payload.events : [];
-        return raw.filter((ev) => ev.petId === petId).sort((a, b) => (b.timestampMillis || 0) - (a.timestampMillis || 0));
+        const today = new Date();
+        return raw
+          .filter((ev) => ev.petId === petId && isSameLocalDay(Number(ev.timestampMillis), today))
+          .sort((a, b) => (b.timestampMillis || 0) - (a.timestampMillis || 0));
       }
 
       function getTaskDoneMap(petId) {
-        const events = getEffectiveEvents(petId).slice().reverse();
+        const events = getTodayEvents(petId).slice().reverse();
         const map = new Map();
         for (const ev of events) {
           if (!ev.taskId) continue;
@@ -1277,6 +1289,25 @@
         const pets = state.payload?.pets || [];
         if (!pets.length) return null;
         return pets.find((p) => p.petId === state.selectedPetId) || pets[0];
+      }
+
+      function showStateView({ tone, title, desc, showRetry }) {
+        el.loadingSection.hidden = true;
+        el.mainContent.hidden = true;
+        el.statusSection.hidden = false;
+        el.statusIconBox.className = "state-icon" + (tone === "warn" ? " warn" : tone === "err" ? " err" : "");
+        el.statusIconBox.innerHTML = tone === "err"
+          ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>'
+          : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+        el.statusTitle.textContent = title;
+        el.statusDesc.textContent = desc;
+        el.statusRetryBtn.hidden = !showRetry;
+      }
+
+      function showChecklistView() {
+        el.loadingSection.hidden = true;
+        el.statusSection.hidden = true;
+        el.mainContent.hidden = false;
       }
 
       function renderCaregivers() {
@@ -1393,7 +1424,6 @@
 
         meta.append(nameRow, details);
 
-        // Progress Ring
         const ringWrap = document.createElement("div");
         ringWrap.className = "progress-ring-wrap";
         const r = 24;
@@ -1418,6 +1448,7 @@
           const alertBox = document.createElement("div");
           alertBox.className = "allergy-box";
           const warnIcon = document.createElement("span");
+          warnIcon.setAttribute("aria-hidden", "true");
           warnIcon.textContent = "⚠️";
           const warnText = document.createElement("span");
           warnText.textContent = `Allergies / Avoid: ${pet.allergies.trim()}`;
@@ -1429,6 +1460,7 @@
           const noteBox = document.createElement("div");
           noteBox.className = "care-note-box";
           const noteIcon = document.createElement("span");
+          noteIcon.setAttribute("aria-hidden", "true");
           noteIcon.textContent = "📌";
           const noteText = document.createElement("span");
           noteText.textContent = pet.careNotes.trim();
@@ -1483,34 +1515,27 @@
 
         pet.tasks.forEach((task) => {
           const doneEvent = doneMap.get(task.taskId);
+          const taskKey = `${pet.petId}:${task.taskId}`;
+          const isPending = state.pendingTaskKeys.has(taskKey);
+
           const item = document.createElement("div");
           item.className = "task-item" + (doneEvent ? " done" : "");
 
           const checkBtn = document.createElement("button");
           checkBtn.type = "button";
           checkBtn.className = "task-check-btn";
+          checkBtn.disabled = isPending;
           checkBtn.setAttribute("aria-label", doneEvent ? `Undo ${task.title}` : `Mark ${task.title} done`);
           checkBtn.textContent = doneEvent ? "✓" : "";
           checkBtn.addEventListener("click", () => {
-            if (doneEvent) {
-              submitCareEvent({
-                petId: pet.petId,
-                taskId: task.taskId,
-                type: task.type || "CARE",
-                title: task.title,
-                note: "",
-                action: "UNDO"
-              });
-            } else {
-              submitCareEvent({
-                petId: pet.petId,
-                taskId: task.taskId,
-                type: task.type || "CARE",
-                title: task.title,
-                note: "",
-                action: "DONE"
-              });
-            }
+            submitCareEvent({
+              petId: pet.petId,
+              taskId: task.taskId,
+              type: task.type || "CARE",
+              title: task.title,
+              note: "",
+              action: doneEvent ? "UNDO" : "DONE"
+            });
           });
 
           const body = document.createElement("div");
@@ -1561,9 +1586,9 @@
             const noteBtn = document.createElement("button");
             noteBtn.type = "button";
             noteBtn.className = "btn-pill";
+            noteBtn.disabled = isPending;
             noteBtn.textContent = "+ Note";
             noteBtn.addEventListener("click", () => openNoteModal({
-              mode: "TASK",
               petId: pet.petId,
               taskId: task.taskId,
               type: task.type || "CARE",
@@ -1575,6 +1600,7 @@
             const undoBtn = document.createElement("button");
             undoBtn.type = "button";
             undoBtn.className = "btn-pill";
+            undoBtn.disabled = isPending;
             undoBtn.textContent = "Undo";
             undoBtn.addEventListener("click", () => {
               submitCareEvent({
@@ -1597,7 +1623,7 @@
       function renderActivity(pet) {
         el.activityList.replaceChildren();
         if (!pet) return;
-        const events = getEffectiveEvents(pet.petId).filter((e) => e.action !== "UNDO");
+        const events = getTodayEvents(pet.petId).filter((e) => e.action !== "UNDO");
         if (!events.length) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
@@ -1606,7 +1632,7 @@
           return;
         }
 
-        events.slice(0, 12).forEach((ev) => {
+        events.slice(0, 15).forEach((ev) => {
           const row = document.createElement("div");
           row.className = "activity-row";
 
@@ -1635,10 +1661,15 @@
       }
 
       function renderAll() {
+        if (!state.payload) return;
+        if (state.payload.householdTitle) {
+          el.householdTitleEl.textContent = state.payload.householdTitle;
+        }
         const pet = getCurrentPet();
         if (pet && !state.selectedPetId) {
           state.selectedPetId = pet.petId;
         }
+        showChecklistView();
         renderCaregivers();
         renderPetTabs();
         renderPetHero(pet);
@@ -1647,6 +1678,7 @@
       }
 
       function openNoteModal(config) {
+        state.lastFocusedEl = document.activeElement;
         state.pendingModal = config;
         el.noteModalTitle.textContent = config.title;
         el.noteModalSub.textContent = `Logged by ${state.caregiver}`;
@@ -1665,79 +1697,117 @@
         });
 
         el.noteModal.classList.add("open");
-        setTimeout(() => el.noteInput.focus(), 50);
+        setTimeout(() => el.noteInput.focus(), 40);
       }
 
       function closeNoteModal() {
         state.pendingModal = null;
         el.noteModal.classList.remove("open");
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
+          state.lastFocusedEl.focus();
+        }
+        state.lastFocusedEl = null;
       }
 
-      function saveDemoEvents(events) {
+      async function fetchWithTimeout(url, options = {}) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
         try {
-          localStorage.setItem(STORAGE_DEMO_EVENTS_KEY, JSON.stringify(events));
-        } catch (_) {}
-      }
-
-      function loadDemoPayload() {
-        const demo = buildDemoPayload();
-        try {
-          const saved = localStorage.getItem(STORAGE_DEMO_EVENTS_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) demo.events = parsed;
-          }
-        } catch (_) {}
-        return demo;
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       async function fetchChecklist(showSuccessToast = false) {
         if (!state.token) {
-          state.isDemo = true;
-          state.payload = loadDemoPayload();
-          el.demoBanner.hidden = false;
-          el.liveDot.classList.add("demo");
-          el.syncStatusText.textContent = "Preview Demo Mode";
-          renderAll();
-          if (showSuccessToast) showToast("success", "Refreshed", "Demo checklist is up to date.");
+          setLiveIndicator("warn", "Link Required");
+          showStateView({
+            tone: "warn",
+            title: "Household Checklist Link Required",
+            desc: "Open the private family checklist link shared from the PawVault app to view and check off today's pet care tasks.",
+            showRetry: false
+          });
           return;
         }
 
+        if (state.isFetching || state.inFlightMutations > 0) return;
+
+        // Show cached snapshot immediately on initial cold open for instant first paint
+        if (!state.payload && !state.linkRevoked) {
+          const cached = readCachedPayload(state.token);
+          if (cached) {
+            state.payload = cached;
+            renderAll();
+          } else {
+            el.loadingSection.hidden = false;
+            el.statusSection.hidden = true;
+            el.mainContent.hidden = true;
+          }
+        }
+
+        state.isFetching = true;
         el.refreshBtn.classList.add("spinning");
-        el.syncStatusText.textContent = "Syncing…";
+        setLiveIndicator("live", "Syncing…");
+
         try {
-          const res = await fetch(`${API_BASE}${encodeURIComponent(state.token)}`, {
+          const res = await fetchWithTimeout(`${API_BASE}${encodeURIComponent(state.token)}`, {
             method: "GET",
             headers: { "Accept": "application/json" },
             cache: "no-store"
           });
+
+          if (res.status === 404 || res.status === 400) {
+            state.linkRevoked = true;
+            state.payload = null;
+            clearCachedPayload(state.token);
+            setLiveIndicator("err", "Link Expired");
+            showStateView({
+              tone: "err",
+              title: "Checklist Link Expired or Stopped",
+              desc: "This link is no longer active. Ask the pet owner to share an updated checklist link from the PawVault app.",
+              showRetry: false
+            });
+            return;
+          }
+
           if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);
           }
+
           const data = await res.json();
-          state.isDemo = false;
+          state.linkRevoked = false;
           state.payload = data;
-          el.demoBanner.hidden = true;
-          el.liveDot.classList.remove("demo");
-          el.syncStatusText.textContent = `Synced • ${formatTime(data.updatedAtMillis || Date.now())}`;
+          writeCachedPayload(state.token, data);
+          setLiveIndicator("live", `Synced • ${formatTime(data.updatedAtMillis || Date.now())}`);
           renderAll();
-          if (showSuccessToast) showToast("success", "Checklist synced", "Latest family updates loaded.");
-        } catch (err) {
-          el.syncStatusText.textContent = "Offline / Retry";
-          if (!state.payload) {
-            state.isDemo = true;
-            state.payload = loadDemoPayload();
-            el.demoBanner.hidden = false;
-            el.liveDot.classList.add("demo");
-            renderAll();
+          if (showSuccessToast) {
+            showToast("success", "Checklist synced", "Latest family updates loaded.");
           }
-          showToast("error", "Could not sync", "Showing last loaded checklist. Check connection and retry.");
+        } catch (_) {
+          setLiveIndicator("warn", "Offline / Retry");
+          if (!state.payload) {
+            showStateView({
+              tone: "warn",
+              title: "Could Not Load Checklist",
+              desc: "Please check your internet connection and tap Retry Sync.",
+              showRetry: true
+            });
+          } else if (showSuccessToast) {
+            showToast("error", "Could not sync", "Showing last loaded checklist. Check connection and retry.");
+          }
         } finally {
+          state.isFetching = false;
           el.refreshBtn.classList.remove("spinning");
         }
       }
 
       async function submitCareEvent({ petId, taskId, type, title, note, action }) {
+        if (!state.token || !state.payload || state.linkRevoked) return;
+
+        const taskKey = taskId ? `${petId}:${taskId}` : "";
+        if (taskKey && state.pendingTaskKeys.has(taskKey)) return;
+
         const event = {
           eventId: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           petId,
@@ -1750,46 +1820,56 @@
           action: action || "DONE"
         };
 
-        // Optimistic update
-        const previousEvents = Array.isArray(state.payload?.events) ? [...state.payload.events] : [];
+        const previousEvents = Array.isArray(state.payload.events) ? [...state.payload.events] : [];
         state.payload.events = [event, ...previousEvents];
+        state.inFlightMutations += 1;
+        if (taskKey) state.pendingTaskKeys.add(taskKey);
         renderAll();
 
-        if (state.isDemo || !state.token) {
-          saveDemoEvents(state.payload.events);
-          if (action === "UNDO") {
-            showToast("success", "Undone", `${title} marked as pending again.`);
-          } else {
-            showToast("success", `${title} saved`, `Logged by ${state.caregiver}`);
-          }
-          return;
-        }
-
         try {
-          const res = await fetch(`${API_BASE}${encodeURIComponent(state.token)}/check`, {
+          const res = await fetchWithTimeout(`${API_BASE}${encodeURIComponent(state.token)}/check`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(event)
           });
+
+          if (res.status === 404) {
+            state.linkRevoked = true;
+            state.payload = null;
+            clearCachedPayload(state.token);
+            setLiveIndicator("err", "Link Expired");
+            showStateView({
+              tone: "err",
+              title: "Checklist Link Expired or Stopped",
+              desc: "This link has been revoked by the owner. Ask them for a new link from PawVault.",
+              showRetry: false
+            });
+            return;
+          }
+
           if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);
           }
+
           const updated = await res.json().catch(() => null);
           if (updated && Array.isArray(updated.events)) {
             state.payload.events = updated.events;
             state.payload.updatedAtMillis = updated.updatedAtMillis || Date.now();
-            renderAll();
           }
-          el.syncStatusText.textContent = `Synced • ${formatTime(Date.now())}`;
+          writeCachedPayload(state.token, state.payload);
+          setLiveIndicator("live", `Synced • ${formatTime(Date.now())}`);
           if (action === "UNDO") {
             showToast("success", "Undone", `${title} reverted.`);
           } else {
             showToast("success", "Sent to PawVault", `${title} logged by ${state.caregiver}.`);
           }
-        } catch (err) {
+        } catch (_) {
           state.payload.events = previousEvents;
-          renderAll();
           showToast("error", "Sync failed", "Could not send check-in. Please check your internet connection.");
+        } finally {
+          state.inFlightMutations = Math.max(0, state.inFlightMutations - 1);
+          if (taskKey) state.pendingTaskKeys.delete(taskKey);
+          if (!state.linkRevoked && state.payload) renderAll();
         }
       }
 
@@ -1797,13 +1877,7 @@
       el.toastCloseBtn.addEventListener("click", () => el.toastHost.classList.remove("visible"));
       el.themeBtn.addEventListener("click", toggleTheme);
       el.refreshBtn.addEventListener("click", () => fetchChecklist(true));
-
-      el.resetDemoBtn.addEventListener("click", () => {
-        try { localStorage.removeItem(STORAGE_DEMO_EVENTS_KEY); } catch (_) {}
-        state.payload = buildDemoPayload();
-        renderAll();
-        showToast("success", "Demo reset", "Sample family checklist restored.");
-      });
+      el.statusRetryBtn.addEventListener("click", () => fetchChecklist(true));
 
       el.saveCaregiverBtn.addEventListener("click", () => {
         const val = el.customCaregiverInput.value.trim();
@@ -1828,7 +1902,6 @@
           const kind = btn.getAttribute("data-quick");
           const meta = QUICK_META[kind] || QUICK_META.NOTE;
           openNoteModal({
-            mode: "QUICK",
             petId: pet.petId,
             taskId: "",
             type: kind,
@@ -1872,16 +1945,16 @@
       });
 
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible" && state.token) {
+        if (document.visibilityState === "visible" && state.token && !state.linkRevoked) {
           fetchChecklist(false);
         }
       });
 
       setInterval(() => {
-        if (document.visibilityState === "visible" && state.token) {
+        if (document.visibilityState === "visible" && state.token && !state.linkRevoked) {
           fetchChecklist(false);
         }
-      }, 30000);
+      }, POLL_INTERVAL_MS);
 
       initTheme();
       fetchChecklist(false);
